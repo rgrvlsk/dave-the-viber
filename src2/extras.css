@@ -1265,9 +1265,10 @@ svg.lucide[class*="loader"] {
 /* The restaurant bar runs under the chat: the sidebar counter's plank and front at the same height (60 px). Behind
    it stand the stools (only their backs show) and Dave, lit by his laptop, whose lid shows a fish. The pad rests on
    the plank, in a new thread too. The bar uses the lane's pseudo-elements: ::before is everything behind the bar, ::after the bar itself, painted over it. Stools tile from the right
-   edge, one hidden behind Dave, so a narrower window slides the right ones behind the pad. */
+   edge, one hidden behind Dave, so a narrower window slides the right ones behind the pad. The app centres a new
+   thread's pad with a ::before spacer in a flex column; packing at the end puts the spacer above the pad. */
 [data-chat-composer-overlay] {
-  align-items: flex-end;
+  justify-content: flex-end;
 }
 .chat-composer-lane {
   position: relative;
@@ -1680,7 +1681,8 @@ div:has(> [aria-label="T3 Code home"]) + div:has(> [data-slot="badge"]) {
   }
   [data-chat-composer-stack] h1::before {
     content: "";
-    flex: 0 0 660px;
+    flex: none;
+    width: 660px;
     height: 288px;
     margin-bottom: 18px;
     background: linear-gradient(#e9b44c, #e9b44c) 138px 0 / 6px 4px no-repeat, linear-gradient(#e9b44c, #e9b44c) 516px 0 / 6px 4px no-repeat, linear-gradient(#2e1d12, #2e1d12) 140px 0 / 2px 32px no-repeat, linear-gradient(#2e1d12, #2e1d12) 518px 0 / 2px 32px no-repeat, {{crate}} 596px 242px / 44px 20px no-repeat, linear-gradient(#8a5a3c 0 3px, #6e4630 0 9px, #4a2f1e 0 18px, #2e1d12 0 21px, #06101c80 0) 0 262px / 660px 26px no-repeat, {{harbour_dark}} 466px 92px / clamp(0px, var(--sk-shut) * 1000px, 184px) 92px no-repeat, {{harbour}} 10px 40px / 640px 214px no-repeat, linear-gradient(#6e4630, #6e4630) 4px 34px / 652px 226px no-repeat, linear-gradient(#2e1d12, #2e1d12) 0 30px / 660px 234px no-repeat;

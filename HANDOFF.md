@@ -521,7 +521,8 @@ Folder: `/Users/roger/.t3/projects/dave-the-viber/` (call it `$D`). T3 Code proj
   2x, every 80 px, 4 px hidden under the plank) and Dave (`dave`, 28x30, 2x, right 38 px; an ORIGINAL character, not
   the game's: white headband with a pink stripe, indigo happi, laptop lid with a lit fish) with a screen-glow
   flicker (`sk-screen`, off under reduced motion). The composer area's own `::before/::after` are bubble hosts, so the
-  bar must not use them. New thread: `[data-chat-composer-overlay]` `align-items: flex-end` (was centred); the
+  bar must not use them. New thread: `[data-chat-composer-overlay]` `justify-content: flex-end` (2026-11-27: the app now centres with a
+  `::before` spacer in a flex column, and its h1 is a column, so the quay picture uses `width: 660px`, not `flex-basis`); the
   context strip (checkout / branch / access) rests on the plank with a night background over the stool backs.
   Pad bottom on the plank: thread 741, new thread strip bottom 740. Last message stays above the pad. Light == dark
   0 px on the bar band; check.js 0 invalid, l3Lost 0. Full 48,629 (flat 55,482); lite unchanged. Capture

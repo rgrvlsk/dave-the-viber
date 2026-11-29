@@ -24,7 +24,7 @@
 
 /* The ticket's stain is softened with a light blur. */
 /*bg*/[data-testid="sidebar-draft-row"] > div > div:first-child > :nth-child(2):not(.flex-1),/*/bg*/
-[data-thread-item] > [data-testid$=row-card] > div > div:nth-child(1) > :is(:first-child:not([role="img"]), [role="img"]:first-child + *) {
+[data-thread-item] > [data-testid$=row-card] > div > div:nth-child(1) > .flex-1 > :is(:first-child:not([role="img"]), [role="img"]:first-child + *) {
   filter: blur(0.75px) saturate(1.6);
   opacity: 0.2;
 }

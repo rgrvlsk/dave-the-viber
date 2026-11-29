@@ -237,7 +237,7 @@ ul:has(> [data-thread-item].z-20) {
 }
 
 /* Layout hooks are structural: the card's inner div holds the project line, the title line and the
-   optional meta line, in that order (verified on 0.1.10 nightly). ponytail: if the app adds a wrapper
+   optional meta line, in that order; the project line wraps mark + name in a .flex-1 div (verified on 0.1.14 nightly). ponytail: if the app adds a wrapper
    or reorders these lines, the three-line layout breaks; re-check after app updates.
    Layout: title alone on line 1, project and status on line 2, branch and model on line 3. */
 [data-thread-item] > [data-testid$=row-card] > div {
@@ -269,11 +269,11 @@ ul:has(> [data-thread-item].z-20) {
   color: color-mix(in srgb, var(--contrast-foreground) var(--sk-read, 65%), #0000);
 }
 /* The project's mark soaks into the paper as a big, faint, pixelated stain: each order gets its
-   own tint without a second icon on the line. The mark is the line's first child, except when the
+   own tint without a second icon on the line. The mark is the first child of the line's .flex-1 wrapper, except when the
    app puts the unsent-draft marker (the only leading role="img") in front of it. Local: a page on the order pad
    wears its project's stain too; its mark follows the app's pencil, which the pad hides. */
 /*bg*/[data-testid="sidebar-draft-row"] > div > div:first-child > :nth-child(2):not(.flex-1),/*/bg*/
-[data-thread-item] > [data-testid$=row-card] > div > div:nth-child(1) > :is(:first-child:not([role="img"]), [role="img"]:first-child + *) {
+[data-thread-item] > [data-testid$=row-card] > div > div:nth-child(1) > .flex-1 > :is(:first-child:not([role="img"]), [role="img"]:first-child + *) {
   position: absolute !important;
   right: 18px;
   top: 30px;
@@ -287,7 +287,7 @@ ul:has(> [data-thread-item].z-20) {
 }
 /*full*/
 /*bg*/[data-testid="sidebar-draft-row"] > div > div:first-child > :nth-child(2):not(.flex-1) *,/*/bg*/
-[data-thread-item] > [data-testid$=row-card] > div > div:nth-child(1) > :is(:first-child:not([role="img"]), [role="img"]:first-child + *) * {
+[data-thread-item] > [data-testid$=row-card] > div > div:nth-child(1) > .flex-1 > :is(:first-child:not([role="img"]), [role="img"]:first-child + *) * {
   image-rendering: pixelated;
 }
 /*/full*/
@@ -296,7 +296,7 @@ ul:has(> [data-thread-item].z-20) {
   margin-top: 0.3rem;
 }
 /*bg*/[data-testid="sidebar-draft-row"] > div > div:first-child > .flex-1,/*/bg*/
-[data-thread-item] > [data-testid$=row-card] > div > div:nth-child(1) > .flex-1 {
+[data-thread-item] > [data-testid$=row-card] > div > div:nth-child(1) > .flex-1 > .truncate {
   font-family: var(--font-mono);
   font-size: 0.65rem;
   font-weight: 400;

@@ -52,7 +52,7 @@
     const lines = card.querySelectorAll(":scope > div > div");
     const top = (el) => el ? Math.round(el.getBoundingClientRect().top - c.top) : null;
     const title = card.querySelector(":scope > div > div:nth-child(2) > span");
-    const project = card.querySelector(":scope > div > div:nth-child(1) > .flex-1");
+    const project = card.querySelector(":scope > div > div:nth-child(1) > .flex-1 > .truncate");
     const branch = card.querySelector(":scope > div > div:nth-child(3) > span.flex.flex-1");
     const slot = card.querySelector(".group\\/sidebar-status-slot");
     const label = slot && slot.querySelector(":scope > span:first-child > *");

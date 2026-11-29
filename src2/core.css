@@ -279,7 +279,7 @@ ul:has(> [data-thread-item].z-20) {
   top: 30px;
   scale: 4;
   rotate: -12deg;
-  opacity: 0.17;
+  /*lite*/opacity: 0.17;/*/lite*/
   z-index: -1;
   mix-blend-mode: multiply;
   image-rendering: pixelated;
@@ -297,6 +297,7 @@ ul:has(> [data-thread-item].z-20) {
 }
 /*bg*/[data-testid="sidebar-draft-row"] > div > div:first-child > .flex-1,/*/bg*/
 [data-thread-item] > [data-testid$=row-card] > div > div:nth-child(1) > .flex-1 > .truncate {
+  order: -1; /* before the pin, after the stain (absolute) */
   font-family: var(--font-mono);
   font-size: 0.65rem;
   font-weight: 400;

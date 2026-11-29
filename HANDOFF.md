@@ -819,8 +819,7 @@ Folder: `/Users/roger/.t3/projects/dave-the-viber/` (call it `$D`). T3 Code proj
 - Breadcrumb emoji is part of the project name (CSS cannot remove it).
 - Unapplied size items (if room is needed; applied 2026-11-18 size pass for Specials, see State): the ~40
   non-guarded `!important` flags whose rules match nothing in the tested states (Stop, terminal drawer, dialog
-  title, primary buttons, header monogram/favicon variants, focus outline, question banner); `opacity: 0.17` in
-  core.css is dead in full (-12 with a lite-only marker); raw `<>` in data URIs (~-500, risky). Sprites are already
+  title, primary buttons, header monogram/favicon variants, focus outline, question banner); raw `<>` in data URIs (~-500, risky). Sprites are already
   minimal lossless WebP. Rejected with numbers: reordering rules to nest more
   (-418/-159, cascade risk), one merged `border-radius:0!important` rule (+753), `[class*=status-slot]` and
   `[class*=p\/sidebar-s]` (match other `group/...` classes), suffix matches on generic names (`r-host`,

@@ -156,12 +156,13 @@ core = fill(core_src.replace("/*full*/\n", "").replace("/*/full*/\n", ""))
 # UTF-16 units, not bytes) and that no app custom property uses. Names compare by code point.
 ALPHA = "".join(chr(c) for c in range(0xC0, 0x100) if c not in (0xD7, 0xF7))
 def edition(css, full=False, local=False):
-    for tag, keep in (("full", full), ("bg", local), ("data", not local)):
+    for tag, keep in (("full", full), ("lite", not full), ("bg", local), ("data", not local)):
         css = re.sub(rf"/\*/?{tag}\*/", "", css) if keep else re.sub(rf"/\*{tag}\*/.*?/\*/{tag}\*/", "", css, flags=re.S)
     return re.sub(r"/\*.*?\*/", "", css, flags=re.S)
 def minify(css, full=False, local=False):
     # Lite drops the full-only blocks; full keeps them and only loses the markers. /*data*/ spans (sprites as data:
     # URIs) and /*bg*/ spans (sprites cut from the theme background image) are alternatives: only local keeps bg.
+    # /*lite*/ spans are lite-only: values that full and local override later.
     css = edition(css, full, local)
     css = re.sub(r"\s+", " ", css)
     css = re.sub(r"\s*([{};,])\s*", r"\1", css)

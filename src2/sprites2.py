@@ -102,7 +102,7 @@ ATLAS_PLAN = {"drinks": "single", "noren": "strip", "counter": "strip", "sand": 
               "bracket": ("single", 120), "harbour": "single", "harbour_dark": "single"}
 TOKENS = {
     "atlas": multi(ATLAS, {"#": None}),
-    "unpin": mask("unpin"),  # local only: the Unpin key (core.css /*bg*/)
+    "unpin": mask("unpin"),  # local only: the Pin/Unpin key (core.css /*bg*/)
     "peg_h": multi(rot90(PEG), PEG_P),
     "peg_shade": multi(rot90(PEG), dict.fromkeys(PEG_P, "#060e1a73")),
     "bubble": multi(png("bubble", BUBBLE_P), BUBBLE_P),

@@ -494,16 +494,15 @@ ul:has(> [data-thread-item].z-20) {
   outline: 2px solid var(--sk-ink);
   outline-offset: -3px;
 }
-/*bg*/[data-thread-item] [aria-label^=Unpin] svg,/*/bg*/
 [data-thread-item] .group\/sidebar-status-slot > span:nth-child(n+2) > button svg {
   width: 0.875rem !important;
   height: 0.875rem !important;
 }
-/*bg*/[data-testid="sidebar-draft-row"] .ml-auto > button svg,/*/bg*/
+/*bg*/[data-testid="sidebar-draft-row"] .ml-auto > button svg,[data-thread-item] [aria-label^=Unpin] svg,/*/bg*/
 [data-thread-item] .group\/sidebar-status-slot > span:nth-child(n+2) > button:is([aria-label^="Settle"], [aria-label^="Snooze"], [aria-label^="Discard"]) svg {
   display: none;
 }
-/*bg*/[data-testid="sidebar-draft-row"] .ml-auto > button::before,/*/bg*/
+/*bg*/[data-testid="sidebar-draft-row"] .ml-auto > button::before,[data-thread-item] [aria-label^=Unpin]::before,/*/bg*/
 [data-thread-item] .group\/sidebar-status-slot > span:nth-child(n+2) > button:is([aria-label^="Settle"], [aria-label^="Snooze"], [aria-label^="Discard"])::before {
   content: "";
   width: 12px;
@@ -574,6 +573,8 @@ ul:has(> [data-thread-item].z-20) {
 [data-thread-item] [aria-label^=Unpin] {
   --sk-c: #8fb8e8;
   --sk-k: #12263d;
+  --sk-atlas: {{unpin}};
+  --sk-y: 5px;
   position: absolute;
   position-anchor: --sk-keys;
   right: anchor(left);

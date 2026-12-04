@@ -216,7 +216,7 @@ def strip_notes(css):
 # Rules never move, P is one complex selector without a pseudo-element, so `&` = :is(P) keeps
 # specificity and order. The build expands the result and refuses it unless it equals the flat CSS.
 NEST = {"lite": True, "full": True, "local": True}  # False emits flat CSS (fallback if a gallery importer rejects nesting)
-LIMIT = {"lite": 20000, "full": 50000, "local": 100000}  # galleries: 50,000; the app: 100,000
+LIMIT = {"lite": 20000, "full": 100000, "local": 100000}  # the app: 100,000 (Roger, 2026-12-05: ignore the old 50,000 gallery cap)
 
 def _skip(s, i):
     q = s[i]; i += 1

@@ -922,9 +922,14 @@ svg.lucide[class*="loader"] {
   & [data-slot="command-group-label"] {
     display: none;
   }
-  & [data-slot="command-item"] > span:first-child {
+  /* The glass box: the row's first span (one child) until Nightly 2026-11-27; since 2026-12-04 that span is a grid of
+     icon, title and description, and the glass is its first cell, spanning both lines. No class names: the app's
+     theme guide says they change between releases (the grid broke this rule on 2026-12-04). */
+  & [data-slot="command-item"] > span:first-child:has(> :only-child),
+  & [data-slot="command-item"] > span:first-child > :first-child:not(:only-child) {
     height: auto;
     align-self: center;
+    grid-row: span 2;
     & > * {
       width: 32px;
       height: 32px;

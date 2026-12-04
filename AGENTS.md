@@ -18,8 +18,14 @@ Owner: Roger (CTO, Tres65). Answer in Catalan, short sentences, result first.
   `themes/dave-the-viber.json` and, until it replaces it, `themes/pixel-sushi-rail.json` (installed and active there at Roger's request, 2026-11-17).
   The skin was called Pixel Sushi Rail (themeId, folder and repo `pixel-sushi-rail`) until 2026-11-17.
   Never point a dev server at live userdata.
-- Size limits: full ≤ 50,000 chars (galleries), lite ≤ 20,000 chars, local ≤ 100,000 chars (the app's limit since
-  2026-11-18), all checked by the build; the validator checks full and lite.
+- The app's theme guide is the source of truth for theme rules: `t3_theme_read` returns it (stable selectors, CSS
+  ≤ 100,000 chars, one background image ≤ 16 MB as `<themeId>.jpg|png|webp`). Read it at the start of theme work.
+- Size limits: full and local ≤ 100,000 chars (the app's limit), lite ≤ 20,000, all checked by the build.
+  Roger (2026-12-05): ignore the old 50,000 gallery cap. The vendored t3skins validator still rejects full above
+  50,000 (full was 50,102 that day); that matters only for a gallery publication.
+- Selectors: use the guide's stable selectors and `data-*` attributes first. The guide says other class names change
+  between releases; where only a class or the DOM structure reaches an element, prefer structure (`:first-child`,
+  `:only-child`) and expect to re-check it after app updates (Nightly 2026-12-04 broke the drinks menu that way).
 - CSS limits: no `@import`, `image-set()`, `src()`; `url()` only `data:` or `#id`; no `:has()` inside `:has()`.
 
 ## Files

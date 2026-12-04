@@ -152,7 +152,7 @@ def fill(css):
 core_src = open(os.path.join(root, "src2/core.css")).read()
 core = fill(core_src.replace("/*full*/\n", "").replace("/*/full*/\n", ""))
 # Short names for --sk-* custom properties and anchors: Latin-1 letters (U+00C0-U+00FF without the signs × and ÷), one
-# letter for the first 62 names, two after. Valid ident code points that cost 1 of the 50,000 chars (the limit counts
+# letter for the first 62 names, two after. Valid ident code points that cost 1 of the limit's chars (the limit counts
 # UTF-16 units, not bytes) and that no app custom property uses. Names compare by code point.
 ALPHA = "".join(chr(c) for c in range(0xC0, 0x100) if c not in (0xD7, 0xF7))
 def edition(css, full=False, local=False):
@@ -208,7 +208,7 @@ os.makedirs(os.path.join(root, "out2"), exist_ok=True)
 def strip_notes(css):
     # Keep only the comments that record a known limit (ponytail:) in the published full CSS.
     css = re.sub(r"/\*(?:(?!\*/).)*?\*/\n?", lambda m: m.group(0) if "ponytail:" in m.group(0) else "", css, flags=re.S)
-    # One declaration per line, no indentation, no blank lines: readable and inside 50,000.
+    # One declaration per line, no indentation, no blank lines: readable and inside the limit.
     css = re.sub(r"\n\s*\n+", "\n", re.sub(r"\n[ \t]+", "\n", css))
     css = re.sub(r"(?m)^(-?-?[a-z][\w-]*): ", r"\1:", css).replace(" {\n", "{\n")
     return css.strip() + "\n"

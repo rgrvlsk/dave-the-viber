@@ -919,3 +919,20 @@ Local edition only (`/*bg*/`: block "Local edition: unsent drafts" in `extras.cs
   same 19 texts before and after, none on the pad. Rows have no slim variant (app source). Desktop app: theme seen
   loaded; no draft was open, so the pad itself was not seen there. App source (Mac mini `~/t3code`,
   `SidebarDraftBlock.tsx`) puts a `span.sr-only` first in the row; the `> div` selectors hold with and without it.
+
+## Drinks menu on the app's row grid (2026-12-05)
+- Bug (Roger's screenshot, desktop Nightly 0.1.14-nightly.20261204): in the project picker, Add project and the
+  environment list (This device / Mac mini), titles showed two letters ("Ma…") and descriptions wrapped one word per
+  line. Cause: the app now wraps each `command-item`'s icon, title and description in one grid span
+  (`grid-cols-[auto_minmax(0,1fr)]`); the drinks rule `[data-slot="command-item"] > span:first-child { & > * {32x32} }`
+  hit that grid and sized all three cells 32x32. The Mac mini (Nightly 20261127) still has the old DOM.
+- Fix (`extras.css`, drinks block): the glass is `> span:first-child:has(> :only-child)` (old one-child icon box) or
+  `> span:first-child > :first-child:not(:only-child)` (the grid's icon cell, `grid-row: span 2`). No class names,
+  per the app's theme guide (`t3_theme_read`: class names change between releases).
+- Checks (built-in browser, 1280x800, local edition injected, then installed): project picker and Add project rows
+  are icon 32x32, title 460-500 px, description one line; check.js 0 invalid. The environment list uses the same row
+  type; it was not reachable in the web preview ("This connection cannot browse host folders").
+- Size: full is 50,102 chars. Roger: ignore the 50,000 cap; `LIMIT["full"]` is now 100,000 (the app's). The vendored
+  t3skins validator rejects full; a gallery publication needs 102 chars cut or a higher gallery limit.
+- Deployed: this Mac (`t3_theme_set`) and the Mac mini (`dave-the-viber.{json,webp}`, backups `*.bak-2026-12-05`
+  on both; the Mac mini shows it after a reload or theme switch).

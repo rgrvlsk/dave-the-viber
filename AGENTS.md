@@ -15,7 +15,7 @@ Owner: Roger (CTO, Tres65). Answer in Catalan, short sentences, result first.
   never commit, push, copy or quote its contents.
 - Never modify `~/.t3/userdata/themes/status-edge.json` or `pixel-sushi.json` (fallbacks).
 - Never touch `/Users/roger/t3code` (main checkout) or the Mac mini's `~/.t3/userdata`, except its
-  `themes/dave-the-viber.json` and, until it replaces it, `themes/pixel-sushi-rail.json` (installed and active there at Roger's request, 2026-11-17).
+  `themes/dave-the-viber.{json,webp}` pair with their dated `*.bak-*` backups (Roger, 2026-12-05) and, until it replaces it, `themes/pixel-sushi-rail.json` (installed and active there at Roger's request, 2026-11-17).
   The skin was called Pixel Sushi Rail (themeId, folder and repo `pixel-sushi-rail`) until 2026-11-17.
   Never point a dev server at live userdata.
 - The app's theme guide is the source of truth for theme rules: `t3_theme_read` returns it (stable selectors, CSS

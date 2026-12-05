@@ -937,3 +937,6 @@ Local edition only (`/*bg*/`: block "Local edition: unsent drafts" in `extras.cs
   t3skins.dev itself was offline on 2026-12-05 ("This deployment is temporarily paused" in Helium; HTTP 402 to fetch).
 - Deployed: this Mac (`t3_theme_set`) and the Mac mini (`dave-the-viber.{json,webp}`, backups `*.bak-2026-12-05`
   on both; the Mac mini shows it after a reload or theme switch).
+- Bill separators (same app update): the app's rule between details sections moved from `section` to its new
+  `[data-thread-details-unit]` wrapper, so a solid line showed under each dashed rule. The bill now clears
+  `border-top` on both (local edition only, like the bill). Deployed here and on the Mac mini.

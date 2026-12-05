@@ -42,6 +42,7 @@ Owner: Roger (CTO, Tres65). Answer in Catalan, short sentences, result first.
 | `fx/inject2.js`, `fx/check.js`, `fx/scan.js` | Live injection and in-page checks. |
 | `fx/prune2.js` | Per-flag `!important` test: `f(flatCssUrl, [k…])` → ok / needed per flag (paired, synchronous, drift-proof). `fx/prune.js` (older, group bisection) drifts while other threads re-render the sidebar. |
 | `fx/bubwatch.js` | Desktop-console watchdog: logs each attention bubble that stops answering a hit test, with the row's state. |
+| `fx/sweep.js` | After an app update: which theme rules still match, state by state (`__swRun(label)`, `__swReport()`): unmatched rules under a matched parent are where a DOM change broke the theme. |
 | `fx/cmp.js` | Computed-style A/B/A of two builds on the current page state: `f(urlA, urlB)` → diff, drift. |
 | `tools/atlascheck.py`, `tools/localcheck.py` | Local edition: every sprite use as full and as local on one page, to screenshot and diff; json/webp stamp check. |
 | `tools/pixcheck.py` | Pixel-sampled contrast from a screenshot + boxes JSON. |
@@ -72,6 +73,7 @@ Owner: Roger (CTO, Tres65). Answer in Catalan, short sentences, result first.
 4. Eval `fx/scan.js` for page text contrast. It cannot see gradients: for wall/lamp/wood text use
    `python3 -I tools/pixcheck.py <shot.png> boxes.json`.
 5. `preview_set_appearance light` and `dark`: the look must be identical.
+   After a T3 Code update, also eval `fx/sweep.js` and visit the palette, pickers, a thread, settings and shelves.
 6. Refactors: freeze motion
    (`*,*::before,*::after,html::after,body::after{animation:none!important;transition:none!important}`),
    screenshot before/after, PIL pixel diff must be 0. Exception (Roger, 2026-11-17): Chromium dithers every

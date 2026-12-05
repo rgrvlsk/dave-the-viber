@@ -940,3 +940,9 @@ Local edition only (`/*bg*/`: block "Local edition: unsent drafts" in `extras.cs
 - Bill separators (same app update): the app's rule between details sections moved from `section` to its new
   `[data-thread-details-unit]` wrapper, so a solid line showed under each dashed rule. The bill now clears
   `border-top` on both (local edition only, like the bill). Deployed here and on the Mac mini.
+- Sweep after the update (2026-12-05, `fx/sweep.js`, new): theme hook names (classes, `data-*`, `aria-label`) checked
+  in the app source of both Nightlies (blobless clone of pingdotgg/t3code, tags `v0.1.14-nightly.20261127.5359` and
+  `…20261204.5719`, 2,052 commits): none removed. Both breaks were structural, so the sweep runs the live rules instead:
+  331 of 491 matched across draft, thread, palette (picker, root, Add project, themes), model picker, settled shelf,
+  settings and usage, all seen as screenshots too. No further break seen. Not visited: question banner, slash-command
+  drawer, terminal, changed files, statuses other than Input, snoozed shelf, provider update pill, drag.

@@ -1809,8 +1809,12 @@ div:has(> [aria-label="T3 Code home"]) + div:has(> [data-slot="badge"]) {
     padding: 14px 0 12px;
     background: var(--sk-bill-rule);
   }
-  & section {
+  /* The app's rule between sections: on the section until Nightly 2026-11-27, on its
+     [data-thread-details-unit] wrapper since 2026-12-04. The bill prints its own dashed rule. */
+  & :is(section, [data-thread-details-unit]) {
     border-top: 0;
+  }
+  & section {
     background: var(--sk-bill-rule);
   }
   /* Square, like the rest of the pixel UI: hover plates, focus rings, the status dot. */

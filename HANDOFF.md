@@ -934,5 +934,6 @@ Local edition only (`/*bg*/`: block "Local edition: unsent drafts" in `extras.cs
   type; it was not reachable in the web preview ("This connection cannot browse host folders").
 - Size: full is 50,102 chars. Roger: ignore the 50,000 cap; `LIMIT["full"]` is now 100,000 (the app's). The vendored
   t3skins validator rejects full; a gallery publication needs 102 chars cut or a higher gallery limit.
+  t3skins.dev itself was offline on 2026-12-05 ("This deployment is temporarily paused" in Helium; HTTP 402 to fetch).
 - Deployed: this Mac (`t3_theme_set`) and the Mac mini (`dave-the-viber.{json,webp}`, backups `*.bak-2026-12-05`
   on both; the Mac mini shows it after a reload or theme switch).

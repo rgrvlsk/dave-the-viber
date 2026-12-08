@@ -44,6 +44,7 @@ Owner: Roger (CTO, Tres65). Answer in Catalan, short sentences, result first.
 | `fx/bubwatch.js` | Desktop-console watchdog: logs each attention bubble that stops answering a hit test, with the row's state. |
 | `fx/sweep.js` | After an app update: which theme rules still match, state by state (`__swRun(label)`, `__swReport()`): unmatched rules under a matched parent are where a DOM change broke the theme. |
 | `fx/cmp.js` | Computed-style A/B/A of two builds on the current page state: `f(urlA, urlB)` → diff, drift. |
+| `fx/accentscan.js` | Hover and highlight paint: every visible `bg-accent` element, its resolved `--contrast-accent` and the contrast of its own ink on it (`low` < 4.5:1). Hover-only classes (`bg-accent!` on a pointed row) appear only while hovered. |
 | `tools/atlascheck.py`, `tools/localcheck.py` | Local edition: every sprite use as full and as local on one page, to screenshot and diff; json/webp stamp check. |
 | `tools/pixcheck.py` | Pixel-sampled contrast from a screenshot + boxes JSON. |
 | `tools/atlascheck.py` | Local edition judge: `page <dir>` writes `h.html` + `atlas.webp` (each sprite use as full, class `a`, and as local, class `b`); `diff a.png b.png` counts differing pixels. |
@@ -73,7 +74,7 @@ Owner: Roger (CTO, Tres65). Answer in Catalan, short sentences, result first.
 4. Eval `fx/scan.js` for page text contrast. It cannot see gradients: for wall/lamp/wood text use
    `python3 -I tools/pixcheck.py <shot.png> boxes.json`.
 5. `preview_set_appearance light` and `dark`: the look must be identical.
-   After a T3 Code update, also eval `fx/sweep.js` and visit the palette, pickers, a thread, settings and shelves.
+   After a T3 Code update, also eval `fx/sweep.js` and `fx/accentscan.js` and visit the palette, pickers, a thread, settings and shelves.
 6. Refactors: freeze motion
    (`*,*::before,*::after,html::after,body::after{animation:none!important;transition:none!important}`),
    screenshot before/after, PIL pixel diff must be 0. Exception (Roger, 2026-11-17): Chromium dithers every
@@ -133,6 +134,9 @@ Owner: Roger (CTO, Tres65). Answer in Catalan, short sentences, result first.
   `--contrast-*` tokens and `body{color:var(--contrast-foreground)}`. App `dark:` utilities (provider marks,
   radios) need explicit overrides.
 - Search results sit inside `li[role=presentation]`: use descendant selectors.
+- The app computes its `--contrast-*` tokens once at `:root, [data-app-sidebar]` from the base tokens. A scope that
+  re-inks a base token (`--accent`, `--foreground`) must declare the matching `--contrast-*` again, or it keeps the
+  night value. Since 0.1.15 every `bg-accent` paints `var(--contrast-accent)`: dark brown hovers on the paper (2026-12-08).
 - The ticket's torn edge is painted, not masked: the card `::after` fills the gaps with #112339 (the shaded wall,
   sampled on screen). If the wall art or `--sk-shade` changes, sample the gap colour again.
 - Projects with a favicon render a direct `img`; projects without an icon need the fallback sign.

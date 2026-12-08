@@ -177,6 +177,8 @@ ul:has(> [data-thread-item].z-20) {
   box-shadow: inset 0 0 0 1px var(--sk-edge), 2px 3px var(--sk-shade);
   overflow: clip;
   overflow-clip-margin: 1px;
+  /* Paper is opaque: the app fades quiet Working rows to 70% (0.1.15), which greys the slip with the dark wall. */
+  opacity: 1;
   transform-origin: 0 14px;
   rotate: var(--sk-tilt, 0deg);
   /* No colour fade: with the pointer over a scrolling list every passing ticket faded in and out (-5% CPU,

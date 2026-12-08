@@ -524,6 +524,7 @@ svg.lucide {
   --border: var(--sk-edge);
   --input: var(--sk-rule);
   --accent: #efe2c4;
+  --contrast-accent: var(--accent);
   --muted: #efe2c4;
   --secondary: #efe2c4;
   --contrast-secondary-foreground: var(--contrast-foreground);
@@ -594,6 +595,7 @@ svg.lucide {
 [data-composer-command-drawer] {
   overflow: visible;
   --accent: #efe2c4;
+  --contrast-accent: var(--accent);
   --contrast-accent-foreground: var(--contrast-foreground);
   color: var(--contrast-foreground);
 }
@@ -671,6 +673,9 @@ svg.lucide[class*="loader"] {
   --popover: #ece2d4;
   --muted: #d8ccc0;
   --accent: #f8f1e6;
+  /* The app paints every bg-accent with --contrast-accent, computed once at :root from the night accent (0.1.15):
+     each surface that re-inks --accent derives it again, or hover and highlight show dark brown on the paper. */
+  --contrast-accent: var(--accent);
   --accent-foreground: #2a1d16;
   --foreground: #2a1d16;
   --contrast-foreground: #2a1d16;
@@ -841,6 +846,7 @@ svg.lucide[class*="loader"] {
 [data-slot="popover-popup"]:has([data-model-picker-effort]) {
   --muted: #0000;
   --accent: #22305a;
+  --contrast-accent: var(--accent);
   --foreground: #fbf3e2;
   --accent-foreground: #fbf3e2;
   --contrast-foreground: #fbf3e2;
@@ -1305,6 +1311,7 @@ svg.lucide[class*="loader"] {
   --contrast-icon-muted: #0a0f18;
   --contrast-border: #6e4220;
   --accent: #e2a866;
+  --contrast-accent: var(--accent);
 }
 [data-slot$=t-strip],
 [data-slot$=t-strip] :is(button, svg, [data-composer-context-control]) {

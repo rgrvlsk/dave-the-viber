@@ -946,3 +946,26 @@ Local edition only (`/*bg*/`: block "Local edition: unsent drafts" in `extras.cs
   331 of 491 matched across draft, thread, palette (picker, root, Add project, themes), model picker, settled shelf,
   settings and usage, all seen as screenshots too. No further break seen. Not visited: question banner, slash-command
   drawer, terminal, changed files, statuses other than Input, snoozed shelf, provider update pill, drag.
+
+## Paper hovers and the Working fade (2026-12-08)
+- Bug (Roger's screenshots, desktop Nightly 0.1.15-nightly.20261207.5864): hover and highlight were dark brown
+  (#564a43) with dark ink on every cream surface (composer model button, drinks menu row under the pointer, menu
+  cards); the Working ticket was grey. Causes, both app changes in 0.1.15: (1) `bg-accent` and all its variants now
+  paint `var(--contrast-accent)`, which the app computes at `:root` from the night accent (#3a2a26, mixed toward the
+  foreground by the Appearance contrast boost), so the theme's per-surface `--accent` no longer reached it. The pointed
+  drinks row gets `bg-accent!` only while hovered. (2) Quiet rows (`qp()`: not unread, woke, active or selected) that
+  are working get `opacity-70`: the paper showed the wall through.
+- Fix: each of the 5 scopes that re-inks `--accent` (composer pad, command drawer, menu card, specials board, context
+  strip) also declares `--contrast-accent: var(--accent)`; the ticket rule in `core.css` sets `opacity: 1` (unlayered,
+  beats the layered utility; app animations still win). Both app versions work: `--accent` stays.
+- Checks (built-in browser, 1280x800, installed theme before, local and full injected after): `fx/accentscan.js`
+  (new) low-contrast hovers 8 → 0 on the page (1.24:1 composer controls, 1.41:1 context strip) and 0 with the drinks
+  menu and specials board open; pointed drinks row #f8f1e6 with #2a1d16 ink; composer model button hover #efe2c4;
+  Working ticket opacity 1, blank paper #abb1b4 → #e5e4da (4 sampled points); check.js 0 invalid (local 178 rules, full 130);
+  OS light mode identical. The bill's hover is the app's white 8%, not affected.
+- Seen, not changed: quiet rows (most read tickets, the Working one too) now also get `text-sidebar-muted-foreground/75`:
+  titles 5.05:1 and Working 4.75:1 (were about 13:1). Above the 4.5 floor. Roger (2026-12-08): keep it, the grey ink
+  is the app's read signal.
+- Deployed: this Mac (`t3_theme_set`, localcheck ok) and the Mac mini (pair copied, sha equal to the build, backups
+  `*.bak-2026-12-08`; its app is still 0.1.14-nightly.20261127, where the fix changes nothing visible).
+- Sizes: full 50,272, lite 14,727, local 84,834.

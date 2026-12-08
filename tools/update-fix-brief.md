@@ -4,7 +4,7 @@ The update watcher (scheduled Haiku task "Dave the Viber: app update watch") fou
 and `tools/appwatch.py` flagged source changes that can touch the theme. Its JSON report is below this brief.
 
 Goal: the installed theme works on NEW with no visible break and every new control in a sensible place. Then commit,
-push and deploy. Roger authorized this flow without asking (2026-12-08). Answer in Catalan, short, result first.
+push and deploy. Roger authorized this flow without asking, with no Fable pass before the deploy (2026-12-08). Answer in Catalan, short, result first.
 
 1. Read `AGENTS.md` (hard rules, testing, pitfalls) and `HANDOFF.md` (latest sections) first.
 2. Triage each signal in the live app: built-in browser on http://127.0.0.1:3773, injector per AGENTS.md "Testing".

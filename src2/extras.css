@@ -462,16 +462,17 @@ li.z-20:has(> [data-sidebar-row^="group:"])::after {
   opacity: 1;
   padding-inline-start: 24px;
 }
+/* The app (0.1.16-nightly.5927+) draws rail and branch inside one faded span, inked by its text colour. */
 [data-thread-item]:has(> [data-testid$=row-outline]) > span[aria-hidden] {
   inset-inline-start: 32px;
-  border-color: var(--sk-rule);
+  color: var(--sk-rule);
+  opacity: 1;
+}
+[data-thread-item]:has(> [data-testid$=row-outline]) > span.text-thread-group {
+  color: var(--sk-pass);
+}
+[data-thread-item]:has(> [data-testid$=row-outline]) > span[aria-hidden] > span {
   border-radius: 0;
-}
-[data-thread-item]:has(> [data-testid$=row-outline]) > span[aria-hidden]:first-child {
-  width: 8px;
-}
-[data-thread-item]:has(> [data-testid$=row-outline]) > span[class*="border-thread-group"] {
-  border-color: var(--sk-pass);
 }
 [data-thread-item] > [data-testid$=row-outline] > div > span:has(+ span) {
   color: var(--contrast-foreground);
@@ -687,6 +688,9 @@ svg.lucide {
   padding-top: 1.5rem;
   padding-bottom: calc(0.625rem + 4px);
   position: relative;
+  /* "Show full message" hovers with bg-accent: light on the paper, not the night accent. */
+  --accent: #efe2c4;
+  --contrast-accent: var(--accent);
 }
 [data-user-message-bubble]::before {
   content: "ORDER · 注文" / "";

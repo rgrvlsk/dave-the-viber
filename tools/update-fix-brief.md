@@ -17,7 +17,7 @@ push and deploy. Roger authorized this flow without asking, with no Fable pass b
    before/after of the changed area. Keep the owner design contracts. Commit only your files (other threads edit
    `src2/` at the same time; never stage `src2/sprites/facade_*.png` or anything you did not write), push `origin main`.
    Deploy per AGENTS.md "Publish locally" (this Mac, `localcheck.py` ok) and the Mac mini pair
-   (`ssh rogerflix`, dated `*.bak-<date>` backups first, sha256 equal to the build). Then `--mark NEW` and a dated
+   (`ssh rogerflix`, dated `*.bak-<date>` backups first with `cp -n` and an unused suffix (`ls` first: several deploys a day take b, c…), sha256 equal to the build). Then `--mark NEW` and a dated
    `HANDOFF.md` section (bug, cause, fix, checks, sizes).
 5. Stop and ask Roger (AskUserQuestion) instead of deploying when a fix would change an owner design contract, drop a
    feature, or a check fails that you cannot fix. Never publish to a gallery.

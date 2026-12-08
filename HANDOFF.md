@@ -1014,3 +1014,30 @@ Local edition only (`/*bg*/`: block "Local edition: unsent drafts" in `extras.cs
   Working; other shelves and statuses were DOM clones. Afterwards the threads were ungrouped and the setting removed.
 - Known limits: a real pinned group and keyboard focus on group keys were not exercised live; a collapsed heading
   only has the app's dot for attention; the `ponytail:` notes in the status rules (circle-alert colours, wake/Woke test).
+
+## App 0.1.16-nightly.5927: group tree lines and the order slip hover (2026-12-08)
+- Update watch: 5905 → 5927 (19 commits), `border-thread-group` missing, 6 new diff-count `aria-label`s.
+- Bug 1 (from the update): group member lines lost their pencilled tree. The app now draws rail and branch inside one
+  `span[aria-hidden]` (`text-thread-group opacity-55`, or `text-sidebar-foreground opacity-20`) with `bg-current` /
+  `border-current` children and a rounded elbow; the theme set `border-color` on the old two spans. Lines showed pale
+  teal at 55% (about 1.3:1 on the paper), rounded. Fix (`extras.css`): ink the span (`color` --sk-rule, akane
+  --sk-pass for `.text-thread-group`), `opacity: 1`, square children; the old rules are gone. Same geometry as before.
+  The app also moved `content-visibility` from an outline row's `li` to its surface: the bubble (`li::before`) is not
+  affected.
+- Bug 2 (since 0.1.15, found by accentscan on a thread): "Show full message" in your order slip hovered #3a2a26 under
+  #2a1d16-like ink (1.3:1). Fix: the slip declares `--accent: #efe2c4; --contrast-accent: var(--accent)` like the
+  other paper scopes.
+- Not changed: diff counts (`role=group` + `aria-hidden` spans, inked by tokens); outline rows' new
+  `content-visibility` on the surface; jump hint slot grid; question options' `⌥1` badges (simulated, they fit).
+- Checks (built-in browser 1280x800; group = DOM clone with the app's 5927 markup): before teal 0.55 / radius 4 px,
+  after #c2412b (active) and #b9a47a (other) at opacity 1, radius 0; hover pair before/after screenshots; check.js
+  0 invalid (full 147 rules, local 195); accentscan 0 low (draft, thread, settings); sweep: unmatched rules are
+  states not shown. Lite validator ok; full validator only fails the old 50,000 gallery cap.
+- Seen, not changed (same with the installed theme, so not from this update): OS light vs dark differ on the
+  question composer (app `dark:after:inset-shadow` / `shadow-composer`), the timeline's info icon and the
+  sidebar/main edge line, and `body` ink (#f5f5f5 vs oklab 0.93). Open: one-look fix needs its own pass.
+- Deployed: this Mac (`t3_theme_set`, localcheck ok, files equal the build) and the Mac mini (sha equal; backups
+  `*.bak-2026-12-08d`). The Mac mini's `*.bak-2026-12-08c` (the 42be6b5 build) was overwritten by mistake and
+  rebuilt from git (`git show 42be6b5:out2/local/…`, hash pattern matches the other backups); the brief now says
+  `cp -n` and an unused suffix.
+- Sizes: full 58,119, lite 14,727, local 92,520.

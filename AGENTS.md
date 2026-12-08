@@ -90,6 +90,8 @@ Owner: Roger (CTO, Tres65). Answer in Catalan, short sentences, result first.
 ## Owner design contracts
 - Row: line 1 title alone; line 2 project + status; line 3 branch + model; no wrapping.
   Hover buttons never cover the status. Exception: tickets that call for attention show a bubble beside the ticket.
+  Exception (Roger, 2026-12-08): thread-group lines (`sidebar-row-outline`) keep the app's one line (title, model,
+  status) on the group's shared slip; the three-line layout is for tickets.
 - Hover only straightens a ticket; no lift. Rail and peg never move.
 - Settled slips: inverted z-order (`sibling-index()`), small bottom edge, spiked and aligned on the spindle.
 - Done label reads "Dish!" with the hot-dish icon; Working shows a steaming saucepan. Both stamps are static

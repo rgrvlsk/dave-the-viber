@@ -156,18 +156,21 @@
    The scroller clips its content and the paper is rotated, so the bubble is the row's own ::before:
    position: fixed escapes the clip because the row has no transform, filter or containment (content-visibility
    visible), and position-anchor: auto anchors it to its row (the twine is the row's background, core.css).
+   Group lines (outline rows) call out for approval, input and request too; their Woke key stays the app's.
    Bubbles sit under popovers (z 140). */
 /* The app slides a moved row with a transform (Sidebar.motion, 150 ms). A transform makes the row the bubble's
    containing block, and Chromium keeps the bubble's position from that moment after the slide ends (on the peg, or
    off-screen) until some later layout. So attention rows do not slide: they take their new place at once. A drag
    (dnd-kit sets an inline transform) still moves the row: it then drops this rule (the list paints the rope, core.css)
    and its bubble hides (anchor fallback below). */
-[data-thread-item]:has(.group\/sidebar-status-slot :is(.lucide-shield-question-mark, .text-indigo-600, .text-guest-foreground, .lucide-alarm-clock)):not([style*="transform:"]) {
+[data-thread-item]:has(.group\/sidebar-status-slot :is(.lucide-shield-question-mark, .text-indigo-600, .text-guest-foreground, .lucide-alarm-clock)):not([style*="transform:"]),
+[data-thread-item]:has(> [data-testid$=row-outline] .ml-auto :is(.lucide-shield-question-mark, .text-indigo-600, .text-guest-foreground)):not([style*="transform:"]) {
   transform: none !important;
   content-visibility: visible;
 }
 /* One status per row, so a row of one kind never holds another kind's stamp class. */
-[data-thread-item]:has(.group\/sidebar-status-slot :is(.lucide-shield-question-mark, .text-indigo-600, .text-guest-foreground, .lucide-alarm-clock)) .group\/sidebar-status-slot > span:first-child > :is(.text-warning-foreground, .text-indigo-600, .text-guest-foreground) {
+[data-thread-item]:has(.group\/sidebar-status-slot :is(.lucide-shield-question-mark, .text-indigo-600, .text-guest-foreground, .lucide-alarm-clock)) .group\/sidebar-status-slot > span:first-child > :is(.text-warning-foreground, .text-indigo-600, .text-guest-foreground),
+[data-thread-item]:has(> [data-testid$=row-outline] .ml-auto :is(.lucide-shield-question-mark, .text-indigo-600, .text-guest-foreground)) .ml-auto > span:first-child > :is(.text-warning-foreground, .text-indigo-600, .text-guest-foreground) {
   position: absolute !important;
   width: 1px;
   height: 1px;
@@ -179,7 +182,8 @@
    and only add later scrolling at paint time, so a clamped top lands off-screen (row moved while off-screen).
    While the app slides a row (transform on the li, 150 ms) the row is the bubble's containing block and anchor() fails:
    the -300px fallback parks the bubble outside the row, where the scroller clips it, instead of on the peg. */
-[data-thread-item]:has(.group\/sidebar-status-slot :is(.lucide-shield-question-mark, .text-indigo-600, .text-guest-foreground, .lucide-alarm-clock))::before {
+[data-thread-item]:has(.group\/sidebar-status-slot :is(.lucide-shield-question-mark, .text-indigo-600, .text-guest-foreground, .lucide-alarm-clock))::before,
+[data-thread-item]:has(> [data-testid$=row-outline] .ml-auto :is(.lucide-shield-question-mark, .text-indigo-600, .text-guest-foreground))::before {
   content: "";
   position: fixed;
   position-anchor: auto;
@@ -198,12 +202,14 @@
   --sk-c: #34468c;
   --sk-y: -166.5px;
 }
-[data-thread-item]:has(.group\/sidebar-status-slot .lucide-shield-question-mark)::before {
+[data-thread-item]:has(.group\/sidebar-status-slot .lucide-shield-question-mark)::before,
+[data-thread-item]:has(> [data-testid$=row-outline] .ml-auto .lucide-shield-question-mark)::before {
   --sk-c: #7a4d00;
   --sk-m: var(--sk-i-approval);
   --sk-y: 50%;
 }
-[data-thread-item]:has(.group\/sidebar-status-slot .text-guest-foreground)::before {
+[data-thread-item]:has(.group\/sidebar-status-slot .text-guest-foreground)::before,
+[data-thread-item]:has(> [data-testid$=row-outline] .ml-auto .text-guest-foreground)::before {
   --sk-c: #84295f;
   --sk-y: -189px;
 }
@@ -335,6 +341,215 @@
 }
 [data-thread-item]:has(> [data-sidebar-parent="shelf:working"])::after {
   background: {{clip}} 1px 0 / 28px 14px no-repeat;
+}
+
+/* Thread groups (Labs, 0.1.16): one table's order on one slip. The heading row is the slip's top, each member
+   (an outline row) a line on it, the last one tears off. Rows paint the sheet (--sk-sheet, on their content box)
+   over the hanger of their shelf (--sk-hang): twine, the pass rail, or the spike's rod. ponytail: the heading has no
+   stable hook but its button's data-sidebar-row="group:<shelf>:<id>"; re-check after app updates. */
+:where(li:has(> [data-sidebar-row^="group:"]), [data-thread-item]:has(> [data-testid$=row-outline])) {
+  --sk-hang: var(--sk-tw);
+  --sk-rail: linear-gradient(90deg, #0e1620 1px, #3d4852 0 2px, #eef3f6 0 3px, #a9b4bd 0 5px, #5d6872 0 6px, #0e1620 0);
+  --sk-sheet: linear-gradient(var(--sk-edge) 0 0) left / 1px 100% content-box, linear-gradient(var(--sk-edge) 0 0) right / 1px 100% content-box, linear-gradient(var(--sk-paper) 0 0) content-box, linear-gradient(var(--sk-shade) 0 0) right 2px top 3px / 2px 100%;
+}
+li:has(> [data-sidebar-row^="group:"]),
+[data-thread-item]:has(> [data-testid$=row-outline]) {
+  position: relative;
+  padding: 0 4px 0 20px;
+  margin-bottom: -1px;
+  background: var(--sk-sheet), var(--sk-hang);
+  background-repeat: no-repeat;
+  opacity: 1;
+}
+li:has(> [data-sidebar-row^="group:"]) {
+  /* The actions key's hover and pressed paint (bg-accent) stay light on the paper. */
+  --accent: #efe2c4;
+  --contrast-accent: var(--accent);
+  --contrast-accent-foreground: var(--contrast-foreground);
+  --sk-sheet: linear-gradient(var(--sk-edge) 0 0) top / 100% 1px content-box, repeating-linear-gradient(90deg, var(--sk-rule) 0 3px, #0000 0 6px) bottom / 100% 1px content-box, linear-gradient(var(--sk-edge) 0 0) left / 1px 100% content-box, linear-gradient(var(--sk-edge) 0 0) right / 1px 100% content-box, linear-gradient(var(--sk-paper) 0 0) content-box, linear-gradient(var(--sk-shade) 0 0) right 2px top 7px / 2px 100%;
+  padding-top: 4px;
+}
+/* Pinned groups are kraft, like pinned tickets. */
+li:has(> [data-sidebar-row^="group:pinned:"]),
+[data-thread-item]:has(> [data-sidebar-parent^="group:pinned:"]) {
+  --sk-paper: #d9b585;
+  --sk-paper-hover: #e2c398;
+  --sk-edge: #b08a58;
+  --contrast-secondary-label: color-mix(in oklab, var(--contrast-foreground) 82%, var(--sk-paper));
+}
+li:has(> :is([data-sidebar-row^="group:working:"], [data-sidebar-parent^="group:working:"])) {
+  --sk-hang: var(--sk-rail) 5px 0 / 7px 100%, linear-gradient(var(--sk-shade) 0 0) 8px 3px / 7px 100%;
+}
+li:has(> :is([data-sidebar-row^="group:settled:"], [data-sidebar-parent^="group:settled:"])) {
+  --sk-hang: linear-gradient(90deg, #0e1620 0 2px, #c9d1d8 2px 4px, #0e1620 4px) 15px 0 / 6px 100%;
+}
+li:has(> :is([data-sidebar-row^="group:snoozed:"], [data-sidebar-parent^="group:snoozed:"])),
+li.z-20:has(> [data-sidebar-row^="group:"]),
+[data-thread-item].z-20:has(> [data-testid$=row-outline]) {
+  --sk-hang: linear-gradient(#0000 0 0);
+}
+/* A dragged heading keeps square paper (the app gives it rounded corners and a soft shadow). */
+li.z-20:has(> [data-sidebar-row^="group:"]) {
+  border-radius: 0;
+  box-shadow: none;
+}
+/* The slip's peg (pinned: the red one; the pass: its clip; the spike needs none). */
+li:has(> [data-sidebar-row^="group:"])::after {
+  content: "";
+  position: absolute;
+  top: 7px;
+  left: 2px;
+  width: 26px;
+  height: 16px;
+  background: var(--sk-peg);
+  pointer-events: none;
+  z-index: 3;
+}
+li:has(> [data-sidebar-row^="group:pinned:"])::after {
+  filter: hue-rotate(-30deg) saturate(2.6) brightness(0.85);
+}
+li:has(> [data-sidebar-row^="group:working:"])::after {
+  top: 2px;
+  width: 28px;
+  height: 14px;
+  background: {{clip}} 1px 0 / 28px 14px no-repeat;
+}
+li:has(> [data-sidebar-row^="group:settled:"])::after,
+li.z-20:has(> [data-sidebar-row^="group:"])::after {
+  content: none;
+}
+/* The pass rail runs on through a group; its bracket goes under whatever ends the shelf. */
+[data-testid="sidebar-working-header"]:has(+ li > [data-sidebar-row^="group:"])::after {
+  content: "";
+}
+[data-thread-item]:has(> [data-sidebar-parent="shelf:working"]):has(+ li > [data-sidebar-row^="group:"]) {
+  padding-bottom: 9px;
+  margin-bottom: -4px;
+  background: none;
+}
+[data-thread-item]:has(> [data-sidebar-parent="shelf:working"]):has(+ li > [data-sidebar-row^="group:"])::before {
+  top: 0;
+  bottom: 0;
+  box-shadow: 3px 3px var(--sk-shade);
+}
+:is([data-thread-item]:has(> [data-sidebar-parent^="group:working:"]), li:has(> [data-sidebar-row^="group:working:"][aria-expanded="false"])):not(.z-20):not(:has(+ [data-thread-item])):not(:has(+ li > [data-sidebar-row^="group:"])) {
+  background: var(--sk-sheet), {{bracket}} 2px 100% / 16px 9px, var(--sk-rail) 5px 0 / 7px calc(100% - 9px), linear-gradient(var(--sk-shade) 0 0) 8px 3px / 7px calc(100% - 12px);
+  background-repeat: no-repeat;
+}
+/* The heading prints the table's name; the active group's in akane. */
+[data-sidebar-row^="group:"] {
+  border-radius: 0;
+  color: var(--contrast-foreground);
+  font: 700 0.85rem var(--sk-cond);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+[data-sidebar-row^="group:"].text-thread-group {
+  color: var(--sk-pass);
+}
+:is([data-sidebar-row^="group:"], [data-testid$=row-outline]):hover {
+  background-color: var(--sk-paper-hover);
+}
+:is([data-sidebar-row^="group:"], [data-testid$=row-outline]):focus-visible {
+  outline: 2px dashed var(--contrast-foreground);
+  outline-offset: -3px;
+  --tw-ring-shadow: 0 0 #0000;
+}
+/* A member line: the tree is pencilled on the paper from the heading's chevron (x 32 px). */
+[data-thread-item] > [data-testid$=row-outline] {
+  border-radius: 0;
+  color: var(--contrast-secondary-label);
+  opacity: 1;
+  padding-inline-start: 24px;
+}
+[data-thread-item]:has(> [data-testid$=row-outline]) > span[aria-hidden] {
+  inset-inline-start: 32px;
+  border-color: var(--sk-rule);
+  border-radius: 0;
+}
+[data-thread-item]:has(> [data-testid$=row-outline]) > span[aria-hidden]:first-child {
+  width: 8px;
+}
+[data-thread-item]:has(> [data-testid$=row-outline]) > span[class*="border-thread-group"] {
+  border-color: var(--sk-pass);
+}
+[data-thread-item] > [data-testid$=row-outline] > div > span:has(+ span) {
+  color: var(--contrast-foreground);
+  font: 600 0.875rem var(--sk-cond);
+}
+[data-thread-item] > [data-testid$=row-outline] span[aria-hidden] svg {
+  opacity: 1;
+}
+/* Claude's mark ships in #d97757 (2.8:1 on the paper, 1.6:1 on kraft): a darker terracotta holds 3:1 on every paper. */
+[data-thread-item] svg[class*="fill-[#d97757]"] {
+  fill: #9c4728;
+}
+/* The model's name (shown only when members differ) prints small and replaces the provider mark, so the title
+   keeps most of the line; beside a wake time or the Woke key the mark comes back instead of the name. */
+[data-thread-item] > [data-testid$=row-outline] > div > span:has(> span[aria-hidden]) {
+  max-width: 32%;
+  font: 0.75rem var(--sk-cond);
+}
+[data-thread-item] > [data-testid$=row-outline]:not(:has(.ml-auto > span:first-child > :is(.tabular-nums, button))) span[aria-hidden]:has(> .truncate) > span:first-child:not(.truncate),
+[data-thread-item] > [data-testid$=row-outline]:has(.ml-auto > span:first-child > :is(.tabular-nums, button)) span[aria-hidden]:has(> span:not(.truncate)) > .truncate {
+  display: none;
+}
+[data-thread-item] > [data-testid$=row-outline][aria-current]:not([aria-current="false"]) {
+  box-shadow: inset 0 0 0 2px var(--sk-pass);
+}
+/* The status stays beside the hover keys (the app hides it under them; keys with keyboard focus take room too), and
+   a status icon the tickets have a sprite for prints that sprite in its ink: saucepan Working, dish Done, and so on.
+   Other icons (connection, the snooze clock, Woke) stay the app's. Inks cover the status, wake time and Woke key only.
+   ponytail: a circle-alert in a colour other than error/warning would print the waiting sprite; and the wake-time /
+   Woke test (`> span:first-child > :is(.tabular-nums, button)`) assumes no other status is a button or tabular.
+   Re-check both after app updates. */
+[data-testid$=row-outline] .ml-auto > span:first-child {
+  position: static;
+  opacity: 1;
+}
+[data-testid$=row-outline] .ml-auto > :not(:first-child):is(:focus-visible, :has(:focus-visible)) {
+  position: static;
+}
+[data-testid$=row-outline] .ml-auto > span:first-child > span.font-medium:has(> :is(.lucide-circle-dashed, [class*=lucide-circle-check], [class*=lucide-shield-question], [class*=lucide-message-circle-question], [class*=lucide-user-round], .lucide-circle-alert, [class*=lucide-circle-dot-dashed])) > svg {
+  display: none;
+}
+[data-testid$=row-outline] .ml-auto > span:first-child > span.font-medium:has(> :is(.lucide-circle-dashed, [class*=lucide-circle-check], [class*=lucide-shield-question], [class*=lucide-message-circle-question], [class*=lucide-user-round], .lucide-circle-alert, [class*=lucide-circle-dot-dashed]))::before {
+  content: "";
+  width: 12px;
+  height: 12px;
+  background-color: currentColor;
+  mask: var(--sk-m, var(--sk-atlas)) 0 calc(6px - var(--sk-y, 5px)) / 12px auto no-repeat;
+}
+[data-testid$=row-outline] .ml-auto span:has(> .lucide-circle-dashed) { --sk-y: 34px; }
+[data-testid$=row-outline] .ml-auto span:has(> [class*=lucide-circle-check]) { --sk-y: 19px; }
+[data-testid$=row-outline] .ml-auto span:has(> [class*=lucide-shield-question]) { --sk-m: var(--sk-i-approval); --sk-y: 4.5px; }
+[data-testid$=row-outline] .ml-auto span:has(> [class*=lucide-message-circle-question]) { --sk-y: 117px; }
+[data-testid$=row-outline] .ml-auto span:has(> [class*=lucide-user-round]) { --sk-y: 132px; }
+[data-testid$=row-outline] .ml-auto span.text-error-foreground:has(> .lucide-circle-alert) { --sk-y: 74.5px; }
+[data-testid$=row-outline] .ml-auto span.text-warning-foreground:has(> .lucide-circle-alert) { --sk-y: 86px; }
+[data-testid$=row-outline] .ml-auto > span:first-child > .text-info-foreground { color: var(--sk-working); }
+[data-testid$=row-outline] .ml-auto > span:first-child > .text-success-foreground { color: var(--sk-done); }
+[data-testid$=row-outline] .ml-auto > span:first-child > .text-warning-foreground { color: var(--sk-approval); }
+[data-testid$=row-outline] .ml-auto > span:first-child > .text-indigo-600 { color: var(--sk-input); }
+[data-testid$=row-outline] .ml-auto > span:first-child > .text-guest-foreground { color: var(--sk-request); }
+[data-testid$=row-outline] .ml-auto > span:first-child > .text-error-foreground { color: var(--sk-failed); }
+[data-testid$=row-outline] .ml-auto > span:first-child > .text-muted-foreground { color: var(--sk-waiting); }
+/* The last line tears off the slip. */
+[data-thread-item]:has(> [data-testid$=row-outline]):not(:has(+ [data-thread-item] > [data-testid$=row-outline])),
+li:has(> [data-sidebar-row^="group:"][aria-expanded="false"]) {
+  padding-bottom: 6px;
+  margin-bottom: 0;
+}
+[data-thread-item]:has(> [data-testid$=row-outline]):not(:has(+ [data-thread-item] > [data-testid$=row-outline]))::after,
+li:has(> [data-sidebar-row^="group:"][aria-expanded="false"]) > :first-child::after {
+  content: "";
+  position: absolute;
+  inset: auto 4px 5px 20px;
+  height: 3px;
+  background: linear-gradient(90deg, #112339 2px, #0000 0 6px, #112339 0) 0 0 / 8px 2px;
+  box-shadow: 2px 3px var(--sk-shade);
+  filter: none;
+  pointer-events: none;
 }
 
 /* Project tiles keep hard pixel corners. */

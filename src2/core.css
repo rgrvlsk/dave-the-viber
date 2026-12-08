@@ -59,6 +59,8 @@ html[data-theme-id] [data-app-sidebar] {
 /*bg*/[data-testid="sidebar-draft-row"],/*/bg*/
 [data-thread-item] > [data-testid$=row-card],
 [data-thread-item] > [data-testid$=w-slim]/*full*/,
+li:has(> [data-sidebar-row^="group:"]),
+[data-thread-item]:has(> [data-testid$=row-outline]),
 [data-user-message-bubble],
 [data-slot="composer-host"],
 [data-composer-banner-surface],

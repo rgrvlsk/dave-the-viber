@@ -990,3 +990,27 @@ Local edition only (`/*bg*/`: block "Local edition: unsent drafts" in `extras.cs
   this client manage providers; absent in the built-in browser, so checked with the app's markup): square, cream ink
   on #121b2e, under the ALLERGENS ribbon, which now ends above it. Thread groups (Labs, off by default, per machine;
   `sidebar-row-outline` rows and group headings with `data-sidebar-row`) not shown here, so unstyled and unverified.
+
+## Thread groups: one table's order on one slip (2026-12-08)
+- App 0.1.16-nightly.5905 adds Labs → Thread groups (per machine, off by default). A group is a heading `li`
+  (`button[data-sidebar-row="group:<shelf>:<id>"]`, no stable hook) plus one-line member rows
+  (`[data-testid=sidebar-row-outline]`, status icon only, in `.ml-auto`), inside whichever shelf its members are in.
+  The installed theme left them as plain rows on the wall (grey ink, cut titles).
+- Fix (`extras.css`, full and local; core adds the rows to the paper token scope): the group is one paper slip.
+  Heading = slip top (name in condensed caps, dashed rule), members = lines with pencilled tree lines, the last tears
+  off. It hangs from its shelf's hanger (`--sk-hang`): twine + peg (active), kraft + red peg (pinned), pass rail +
+  clip with the bracket under whatever ends the shelf (working), rod (settled), peg only (snoozed). Status icons print
+  the tickets' sprites by icon (saucepan, dish, fishbone…; connection, wake clock and Woke keep the app's), the status
+  stays beside the hover keys, approval/input/request lines get the bubble. The model name shows (app: only when members
+  differ) except beside a wake time or Woke key, where the provider mark shows. Claude's mark on all paper rows is
+  #9c4728 (was #d97757, 2.8:1; now ≥ 3.26:1 on every paper).
+- Council (Roger's request, 3 rounds): Fable Low 7 → 8 → 8.5 (ship); Sol High 7 → 8 → 8 (last finding, the mark
+  contrast, fixed after round 3). Every finding fixed except the two below.
+- Checks: check.js 0 invalid (full 147, local 195 rules), accentscan 0 low (also with a line hovered), dark = light
+  0 px, local = full 0 px on the group. Lite validator ok. Sizes: full 58,089, lite 14,727, local 92,490.
+- How it was tested: the browser client cannot change server settings or threads, so `threadGroupsEnabled` was set in
+  `~/.t3/userdata/settings.json` (backup `.bak-2026-12-08-groups`) and a Haiku child grouped 3 threads with
+  `t3_thread_group` (that tool only appears in sessions started after the setting is on). The real group was in
+  Working; other shelves and statuses were DOM clones. Afterwards the threads were ungrouped and the setting removed.
+- Known limits: a real pinned group and keyboard focus on group keys were not exercised live; a collapsed heading
+  only has the app's dot for attention; the `ponytail:` notes in the status rules (circle-alert colours, wake/Woke test).

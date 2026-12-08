@@ -984,3 +984,9 @@ Local edition only (`/*bg*/`: block "Local edition: unsent drafts" in `extras.cs
   `~/.cache/dave-the-viber/t3code`) + scheduled Haiku task + `tools/update-fix-brief.md` for the Opus thread.
   Back-test on 5 nightly steps: both known breaks flagged, 0.1.15.5887 -> 0.1.16.5901 clean, two small nightlies
   flagged for real new controls (Markdown find bar; thread groups, Add provider). Known limit: structural-only changes.
+- 2026-12-08, app 0.1.16-nightly.20261208.5905 checked, nothing to fix: 0 missing hooks; full injected, check.js 0
+  invalid (130 rules), accentscan 0 low, sweep over draft, picker, thread, shelves, palette, settings, Labs (289/408,
+  the unmatched rules are states not shown). Add provider (+ under the provider rail, only when the server lets
+  this client manage providers; absent in the built-in browser, so checked with the app's markup): square, cream ink
+  on #121b2e, under the ALLERGENS ribbon, which now ends above it. Thread groups (Labs, off by default, per machine;
+  `sidebar-row-outline` rows and group headings with `data-sidebar-row`) not shown here, so unstyled and unverified.

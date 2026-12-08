@@ -1670,7 +1670,7 @@ div:has(> [aria-label="T3 Code home"]) + div:has(> [data-slot="badge"]) {
   display: none;
 }
 [data-slot="sidebar-inner"]:has([aria-label="Go back"]) div:has(> [data-slot="input-control"]),
-[data-slot="sidebar-inner"]:has([aria-label="Go back"]) div:has(> [data-slot="input-control"]):not(:focus-within, :has(input:not(:placeholder-shown))) {
+[data-slot="sidebar-inner"]:has([aria-label="Go back"]) div:has(> [data-slot="input-control"]):not(:focus-within, :has(input:not(:placeholder-shown), > [data-popup-open])) {
   margin-left: 64px;
 }
 [aria-label="T3 Code home"] {
@@ -2035,7 +2035,7 @@ div:has(> [aria-label="T3 Code home"]) + div:has(> [data-slot="badge"]) {
    at the open field's 32 px, so the list never jumps). The field stays in the
    page, stretched invisibly over the tile, so a click, Tab or the shortcut focuses it; with focus or a query it
    opens into the recessed field (rule above). */
-[data-slot="sidebar-inner"] div:has(> [data-slot="input-control"]):not(:focus-within, :has(input:not(:placeholder-shown))) {
+[data-slot="sidebar-inner"] div:has(> [data-slot="input-control"]):not(:focus-within, :has(input:not(:placeholder-shown), > [data-popup-open])) {
   position: relative;
   flex: 0 0 28px;
   height: 28px;
@@ -2046,24 +2046,37 @@ div:has(> [aria-label="T3 Code home"]) + div:has(> [data-slot="badge"]) {
   box-shadow: inset 2px 2px 0 #3f6c96, inset -2px -2px 0 #14283f;
   cursor: pointer;
 }
-[data-slot="sidebar-inner"] div:has(> [data-slot="input-control"]):not(:focus-within, :has(input:not(:placeholder-shown))) > [data-slot="input-control"] {
+[data-slot="sidebar-inner"] div:has(> [data-slot="input-control"]):not(:focus-within, :has(input:not(:placeholder-shown), > [data-popup-open])) > [data-slot="input-control"] {
   position: absolute;
   inset: 0;
   width: auto;
   opacity: 0;
 }
-[data-slot="sidebar-inner"] div:has(> [data-slot="input-control"]):not(:focus-within, :has(input:not(:placeholder-shown))) input {
+[data-slot="sidebar-inner"] div:has(> [data-slot="input-control"]):not(:focus-within, :has(input:not(:placeholder-shown), > [data-popup-open])) input {
   cursor: pointer;
 }
-[data-slot="sidebar-inner"] div:has(> [data-slot="input-control"]):not(:focus-within, :has(input:not(:placeholder-shown))):hover {
+[data-slot="sidebar-inner"] div:has(> [data-slot="input-control"]):not(:focus-within, :has(input:not(:placeholder-shown), > [data-popup-open])):hover {
   background: #2f5a86 !important;
 }
-[data-slot="sidebar-inner"] div:has(> [data-slot="input-control"]):not(:focus-within, :has(input:not(:placeholder-shown))) > svg {
+[data-slot="sidebar-inner"] div:has(> [data-slot="input-control"]):not(:focus-within, :has(input:not(:placeholder-shown), > [data-popup-open])) > svg {
   color: #fff3dc;
   opacity: 1;
   stroke-width: 2.25;
   shape-rendering: crispEdges;
   filter: drop-shadow(1px 1px 0 #0b1726);
+}
+/* Recent searches (the clock, 0.1.15+, shown once there is a history) belongs to the search: the closed tile hides
+   it, the open field shows it at its right end like the app. While its menu is up the focus leaves the field, so an
+   open menu also keeps the field open (the selectors above); closing it returns the focus to the field. */
+[data-slot="sidebar-inner"] div:has(> [data-slot="input-control"]):not(:focus-within, :has(input:not(:placeholder-shown), > [data-popup-open])) > [data-slot="menu-trigger"] {
+  display: none;
+}
+[data-slot="sidebar-inner"] div:has(> [data-slot="input-control"]) > [data-slot="menu-trigger"] {
+  border-radius: 0;
+  color: #fff3dc;
+}
+[data-slot="sidebar-inner"] div:has(> [data-slot="input-control"]) > [data-slot="menu-trigger"]:is(:hover, [data-popup-open]) {
+  background: #24466a;
 }
 /* Desktop app (only it has the Go back / Go forward keys): collapser | logo | moon | keys, in 256 px. With L =
    --workspace-controls-left (the collapser's box starts at L+1, its icon ends at L+23): the logo text starts 5 px

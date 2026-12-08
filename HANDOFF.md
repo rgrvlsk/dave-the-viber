@@ -969,3 +969,18 @@ Local edition only (`/*bg*/`: block "Local edition: unsent drafts" in `extras.cs
 - Deployed: this Mac (`t3_theme_set`, localcheck ok) and the Mac mini (pair copied, sha equal to the build, backups
   `*.bak-2026-12-08`; its app is still 0.1.14-nightly.20261127, where the fix changes nothing visible).
 - Sizes: full 50,272, lite 14,727, local 84,834.
+
+## Recent searches and the update watch (2026-12-08)
+- New control (app 0.1.15+, Roger noticed on 0.1.16-nightly.20261208.5905): Recent searches, a clock `menu-trigger`
+  inside the search field, shown once there is a search history. The closed search tile (28 px) let it hang out at
+  x 24-44 over the tile's edge. Now (`extras.css`, full and local): the closed tile hides it; the open field shows it
+  at its right end like the app, cream ink, square, glazed #24466a on hover and while its menu is up (13.6:1 and
+  8.85:1). Its menu moves the focus out of the field, so an open menu (`> [data-popup-open]`) also keeps the field
+  open; Escape returns the focus to the field. Checked in the built-in browser (history set in localStorage, then
+  removed): closed hidden, open at x 159, menu anchored under it, check.js 0 invalid (local 178 rules, full 130).
+  Sizes: full 50,440, lite 14,727, local 85,021. Deployed this Mac (localcheck ok) and Mac mini (sha equal, backups
+  `*.bak-2026-12-08b`; its app 0.1.14-nightly.20261127 has no Recent searches yet).
+- Update watch: `tools/appwatch.py` (gate, state in `.git/appwatch.json`, source clone in
+  `~/.cache/dave-the-viber/t3code`) + scheduled Haiku task + `tools/update-fix-brief.md` for the Opus thread.
+  Back-test on 5 nightly steps: both known breaks flagged, 0.1.15.5887 -> 0.1.16.5901 clean, two small nightlies
+  flagged for real new controls (Markdown find bar; thread groups, Add provider). Known limit: structural-only changes.

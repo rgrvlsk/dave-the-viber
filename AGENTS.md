@@ -44,6 +44,7 @@ Owner: Roger (CTO, Tres65). Answer in Catalan, short sentences, result first.
 | `fx/bubwatch.js` | Desktop-console watchdog: logs each attention bubble that stops answering a hit test, with the row's state. |
 | `fx/sweep.js` | After an app update: which theme rules still match, state by state (`__swRun(label)`, `__swReport()`): unmatched rules under a matched parent are where a DOM change broke the theme. |
 | `fx/cmp.js` | Computed-style A/B/A of two builds on the current page state: `f(urlA, urlB)` → diff, drift. |
+| `tools/appwatch.py`, `tools/update-fix-brief.md` | Update watch: installed app vs last checked version → `same`/`pending`/`clean`/`review` with source signals (hooks gone, new controls, tokens); `--mark NEW` after a check. The scheduled Haiku task "Dave the Viber: app update watch" runs it hourly and launches an Opus High thread with the brief on `review`. |
 | `fx/accentscan.js` | Hover and highlight paint: every visible `bg-accent` element, its resolved `--contrast-accent` and the contrast of its own ink on it (`low` < 4.5:1). Hover-only classes (`bg-accent!` on a pointed row) appear only while hovered. |
 | `tools/atlascheck.py`, `tools/localcheck.py` | Local edition: every sprite use as full and as local on one page, to screenshot and diff; json/webp stamp check. |
 | `tools/pixcheck.py` | Pixel-sampled contrast from a screenshot + boxes JSON. |

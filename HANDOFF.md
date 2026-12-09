@@ -1090,3 +1090,5 @@ Local edition only (`/*bg*/`: block "Local edition: unsent drafts" in `extras.cs
   pane differ); local = full 0 px on the group and bubbles. Lite validator ok; full validator only fails the old
   50,000 gallery cap.
 - Sizes: full 58,964, lite 14,727, local 93,283.
+- Deployed: this Mac (`t3_theme_set`, localcheck ok, files equal the build) and the Mac mini (sha equal; backups
+  `*.bak-2026-12-09b` on both).

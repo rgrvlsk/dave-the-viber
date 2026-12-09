@@ -1064,8 +1064,12 @@ Local edition only (`/*bg*/`: block "Local edition: unsent drafts" in `extras.cs
 - 2026-12-09, app 0.1.16-nightly.5954 (36 commits, no missing hooks, no tokens): nothing to fix. New Labs switch
   "Thread pop-out windows" (Electron only, off by default) is the same `SettingsRow` + `Switch` as the other Labs
   rows, all themed in the browser. Pop-out windows copy the page's styles, root attributes (so
-  `--theme-background-image`) and the theme sheet; their chat is the side-chat `[data-side-chat-pane]` tree; not
-  opened (needs the switch on in the desktop app). Checks with the installed local edition: check.js 0 invalid (195),
+  `--theme-background-image`) and the theme sheet; their chat is the side-chat `[data-side-chat-pane]` tree.
+  Desktop check (Luna relay, switch turned on and back off): the Labs row is themed like its neighbours; the
+  row menu's "Pop out into window" uses the themed menu; the pop-out shows the night seigaiha wall, the order-pad
+  composer, the counter and themed markdown. Only flaw: one stool shows clipped at the left edge behind the composer
+  (cosmetic, not fixed). Relay trap: a second input action in one `cua_repl` call stalled with `input_required`;
+  one action per call works. Checks with the installed local edition: check.js 0 invalid (195),
   all rows 3-line rule and contrast ok; accentscan 0 low (14); sweep (draft, thread, picker, palette, settled,
   settings, Labs): unmatched rules are states not shown; light vs dark screenshot differs only in a 1 px sidebar edge
   column, max 6/255 (gradient dither).

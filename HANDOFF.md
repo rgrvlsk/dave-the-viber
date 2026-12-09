@@ -1061,3 +1061,11 @@ Local edition only (`/*bg*/`: block "Local edition: unsent drafts" in `extras.cs
 - Deployed: this Mac (`t3_theme_set`, localcheck ok, files equal the build) and the Mac mini (sha equal; backups
   `*.bak-2026-12-09`).
 - Sizes: full 58,256, lite 14,727, local 92,657.
+- 2026-12-09, app 0.1.16-nightly.5954 (36 commits, no missing hooks, no tokens): nothing to fix. New Labs switch
+  "Thread pop-out windows" (Electron only, off by default) is the same `SettingsRow` + `Switch` as the other Labs
+  rows, all themed in the browser. Pop-out windows copy the page's styles, root attributes (so
+  `--theme-background-image`) and the theme sheet; their chat is the side-chat `[data-side-chat-pane]` tree; not
+  opened (needs the switch on in the desktop app). Checks with the installed local edition: check.js 0 invalid (195),
+  all rows 3-line rule and contrast ok; accentscan 0 low (14); sweep (draft, thread, picker, palette, settled,
+  settings, Labs): unmatched rules are states not shown; light vs dark screenshot differs only in a 1 px sidebar edge
+  column, max 6/255 (gradient dither).

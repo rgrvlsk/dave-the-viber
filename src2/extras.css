@@ -396,8 +396,22 @@ li:has(> [data-sidebar-row^="group:pinned:"]),
 li:has(> :is([data-sidebar-row^="group:working:"], [data-sidebar-parent^="group:working:"])) {
   --sk-hang: var(--sk-rail) 5px 0 / 7px 100%, linear-gradient(var(--sk-shade) 0 0) 8px 3px / 7px 100%;
 }
-li:has(> :is([data-sidebar-row^="group:settled:"], [data-sidebar-parent^="group:settled:"])) {
+/* A settled group is spiked like its slips: old paper from the slips' edge (x 4 px), so the rod runs behind it;
+   the heading is pierced (::after: the rod in front down to its hole). */
+li:has(> [data-sidebar-row^="group:settled:"]),
+[data-thread-item]:has(> [data-sidebar-parent^="group:settled:"]) {
   --sk-hang: linear-gradient(90deg, #0e1620 0 2px, #c9d1d8 2px 4px, #0e1620 4px) 15px 0 / 6px 100%;
+  --sk-paper: #d9c9a3;
+  --sk-rule: #8f7a4e;
+  --accent: #efe4c8;
+  --contrast-sidebar-row-hover: #efe4c8;
+  --contrast-sidebar-row-selected: #efe4c8;
+  padding-left: 4px;
+}
+li:has(> [data-sidebar-row^="group:settled:"]) > :first-child,
+li:has(> [data-sidebar-parent^="group:settled:"]) > [data-testid$=row-outline] {
+  width: auto;
+  margin-left: 16px;
 }
 li:has(> :is([data-sidebar-row^="group:snoozed:"], [data-sidebar-parent^="group:snoozed:"])),
 li.z-20:has(> [data-sidebar-row^="group:"]),
@@ -430,9 +444,16 @@ li:has(> [data-sidebar-row^="group:working:"])::after {
   height: 14px;
   background: {{clip}} 1px 0 / 28px 14px no-repeat;
 }
-li:has(> [data-sidebar-row^="group:settled:"])::after,
 li.z-20:has(> [data-sidebar-row^="group:"])::after {
   content: none;
+}
+/* The settled heading: the rod in front down to its hole. */
+li:has(> [data-sidebar-row^="group:settled:"])::after {
+  content: "";
+  inset: 0 auto 0 14px;
+  width: 8px;
+  height: auto;
+  background: linear-gradient(90deg, #0e1620 0 2px, #c9d1d8 2px 4px, #0e1620 4px) 1px 0 / 6px 20px no-repeat, linear-gradient(#2b2118 0 0) 0 17px / 8px 6px no-repeat;
 }
 /* The pass rail runs on through a group; its bracket goes under whatever ends the shelf. */
 [data-testid="sidebar-working-header"]:has(+ li > [data-sidebar-row^="group:"])::after {
@@ -566,6 +587,10 @@ li:has(> [data-sidebar-row^="group:"][aria-expanded="false"]) > :first-child::af
   box-shadow: 2px 3px var(--sk-shade);
   filter: none;
   pointer-events: none;
+}
+[data-thread-item]:has(> [data-sidebar-parent^="group:settled:"]):not(:has(+ [data-thread-item] > [data-testid$=row-outline]))::after,
+li:has(> [data-sidebar-row^="group:settled:"][aria-expanded="false"]) > :first-child::after {
+  left: 4px;
 }
 
 /* Project tiles keep hard pixel corners. */

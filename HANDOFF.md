@@ -1092,3 +1092,19 @@ Local edition only (`/*bg*/`: block "Local edition: unsent drafts" in `extras.cs
 - Sizes: full 58,964, lite 14,727, local 93,283.
 - Deployed: this Mac (`t3_theme_set`, localcheck ok, files equal the build) and the Mac mini (sha equal; backups
   `*.bak-2026-12-09b` on both).
+
+## Settled groups on the spike (2026-12-09)
+- Bug (Roger's screenshot): a group in Settled kept the live slip's new paper (#fbf3e2), started 16 px right of the
+  settled slips and the rod ran down its left side instead of through it. It read as a live order on the spike shelf.
+- Fix (`extras.css`, full and local): a settled group (heading `li` and member `[data-thread-item]`) takes the old
+  paper #d9c9a3 (hover/selection #efe4c8, like the slips), starts at the slips' edge (li `padding-left: 4px`, the
+  heading button and member rows keep their x with `margin-left: 16px`), so the paper hides the rod; the heading's
+  `::after` (the peg's pseudo, unused in Settled) paints the rod in front down to an 8x6 hole at y 17. Its tree rule
+  is darker (#8f7a4e, 2.5:1, decorative) and the torn edges start at x 4. No tilt: the heading and members are
+  separate rows, and attention rows must not get a transform.
+- Checks (built-in browser 1280x800, real settled group, full injected): heading/member x 28 (was 28/44 before the
+  specificity fix), expanded, collapsed and hover screenshots; check.js 0 invalid (149 rules); accentscan 0 low (16);
+  dark = light 0 px and local = full 0 px on the group and the slips below. Lite validator ok; full validator only
+  fails the old 50,000 gallery cap.
+- Sizes: full 59,712, lite 14,727, local 94,031.
+- Not deployed yet.

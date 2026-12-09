@@ -723,9 +723,17 @@ svg.lucide {
 .chat-markdown .chat-markdown-codeblock code {
   background: transparent !important;
 }
+/* The app paints this scrollbar with --app-scrollbar-thumb (0.1.16-nightly.5941): a chopstick. */
+.chat-markdown .chat-markdown-codeblock pre {
+  --app-scrollbar-thumb: var(--sk-chop);
+  --app-scrollbar-thumb-hover: #c8924f;
+}
 /* In OS light mode the highlighter paints light-theme tokens; turned inside out they read on the black tray. */
 :root:not(.dark) .chat-markdown .chat-markdown-codeblock pre {
   filter: invert(1) hue-rotate(180deg);
+  /* The filter's preimages of the chopstick and its hover. */
+  --app-scrollbar-thumb: #ac763c;
+  --app-scrollbar-thumb-hover: #96601d;
 }
 .chat-markdown :not(pre) > code {
   border-radius: 0;

@@ -1041,3 +1041,23 @@ Local edition only (`/*bg*/`: block "Local edition: unsent drafts" in `extras.cs
   rebuilt from git (`git show 42be6b5:out2/local/…`, hash pattern matches the other backups); the brief now says
   `cp -n` and an unused suffix.
 - Sizes: full 58,119, lite 14,727, local 92,520.
+
+## App 0.1.16-nightly.5941: code block scrollbar (2026-12-09)
+- Update watch: 5927 → 5941 (44 commits), no missing hooks, no new controls; one token signal: `.chat-markdown pre`
+  paints its scrollbar with `--app-scrollbar-thumb` (light #d9d9d9, dark white 36%) instead of
+  `--contrast-border` 78%.
+- Bug: in OS light mode the theme's `invert(1) hue-rotate(180deg)` on the code block `pre` turned the new #d9d9d9
+  thumb into about #262626 on the #11131a tray (about 1.3:1); dark showed a grey thumb. Not a chopstick in either mode.
+  (Before the update: #34405a at 78%, about 1.6:1 in dark.)
+- Fix (`extras.css`): the code block `pre` sets `--app-scrollbar-thumb: var(--sk-chop)` and hover #c8924f; the
+  light-mode rule sets the filter's preimages #ac763c / #96601d. Screenshot-sampled on the tray: thumb #a87d4a dark /
+  #a67b48 light (5.0 / 4.9:1), hover #c0945a / #bd925b (6.7 / 6.6:1).
+- Seen, not changed: group menu has a new "Pin group" item (generic menu styling); terminal scrollbar uses the same
+  token since before this update (white/grey by mode, not themed).
+- Checks: check.js 0 invalid (full 147 rules) on a thread with 4 code blocks, all `scrollbar-color` chopstick;
+  accentscan 0 low (42); sweep (thread, settings, draft): unmatched rules are states not shown. Lite validator ok;
+  full validator only fails the old 50,000 gallery cap. Overlay scrollbars do not show in screenshots: colours were
+  read from probe spans inside the filtered `pre`.
+- Deployed: this Mac (`t3_theme_set`, localcheck ok, files equal the build) and the Mac mini (sha equal; backups
+  `*.bak-2026-12-09`).
+- Sizes: full 58,256, lite 14,727, local 92,657.

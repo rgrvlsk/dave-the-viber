@@ -97,7 +97,7 @@ ATLAS = "\n".join(("." * 12 + "\n") * 4 * (i > 0) + png(n).strip("\n") for i, n 
 # seigaiha (`repeat` in boxes as tall as the window), bubbles (`repeat-y`).
 ATLAS_PLAN = {"drinks": "single", "noren": "strip", "counter": "strip", "sand": "strip", "stool": "strip", "tear": "strip",
               "beam": ("block", 52), "specials": "single", "dave": "single", "peg_h": "single", "peg_shade": "single",
-              "bubble": "single", "fish": "single", "fish_l": "single", "clip": "single", "base": "single",
+              "bubble": "single", "bubble_l": "single", "fish": "single", "fish_l": "single", "clip": "single", "base": "single",
               "weed_s": "single", "weed_a": "single", "coral": "single", "brain": "single", "chef": "fill",
               "bracket": ("single", 120), "harbour": "single", "harbour_dark": "single"}
 TOKENS = {
@@ -106,6 +106,7 @@ TOKENS = {
     "peg_h": multi(rot90(PEG), PEG_P),
     "peg_shade": multi(rot90(PEG), dict.fromkeys(PEG_P, "#060e1a73")),
     "bubble": multi(png("bubble", BUBBLE_P), BUBBLE_P),
+    "bubble_l": multi(png("bubble_l", BUBBLE_P), BUBBLE_P),  # group lines: the tail points left at the line
     "counter": multi(png("counter", COUNTER_P), COUNTER_P),
     "peg": multi(PEG, PEG_P),
     "peg_red": multi(PEG, {"o": "#3a1410", "w": "#d4533a", "d": "#93301f", "m": "#d3dae0", "s": "#6f7b86"}),

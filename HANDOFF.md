@@ -1069,3 +1069,24 @@ Local edition only (`/*bg*/`: block "Local edition: unsent drafts" in `extras.cs
   all rows 3-line rule and contrast ok; accentscan 0 low (14); sweep (draft, thread, picker, palette, settled,
   settings, Labs): unmatched rules are states not shown; light vs dark screenshot differs only in a 1 px sidebar edge
   column, max 6/255 (gradient dither).
+
+## Group lines: open line, hover and the bubble's tail (2026-12-09)
+- Bug (Roger's screenshot, app 0.1.16-nightly.5954): the open group line was the night's navy (#24456a, the app's
+  `bg-sidebar-row-active` = `--contrast-sidebar-row-active` = accent) with dark ink on it (about 1.5:1). Hover was
+  #fff9ec on #fbf3e2 paper (invisible) and hid the pencilled tree line. Not from the update: the group tests used
+  clones that were never the open thread. Selection (`bg-sidebar-row-selected`, muted) and the `light:ring` would
+  have leaked the same way.
+- Fix (`extras.css`): the group scope re-inks the app's row tokens (`--contrast-sidebar-row-hover` and `-selected`
+  #efe2c4, `-active` transparent); the theme's own `:hover` rule is gone. The open line keeps its paper and takes the
+  open ticket's akane frame (2 px akane, 2 px paper, 1 px akane 45%). Member lines drop the app's box-shadow (light
+  ring); the tree span sits above the line (z 1).
+- Bubble (Roger: it should show more clearly which thread it belongs to): on a 36 px line, the tail from the bubble's
+  bottom-left pointed at the seam with the next line, 12 px from the paper. Group lines now use `bubble_l` (new
+  sprite, same palette and body, tail at the left middle), 42x28, `top: anchor(center) - 15px`: the tip touches the
+  slip's edge at the line's middle. Tickets keep the old bubble.
+- Checks (built-in browser 1280x800, full injected; real group with 3 lines, one input line real, one simulated):
+  active bg transparent + frame, hover #efe2c4 with the tree line, selected #efe2c4 with no ring; check.js 0 invalid
+  (147); accentscan 0 low (12); dark = light on the group and bubbles (only the known x 255 edge line and the main
+  pane differ); local = full 0 px on the group and bubbles. Lite validator ok; full validator only fails the old
+  50,000 gallery cap.
+- Sizes: full 58,964, lite 14,727, local 93,283.

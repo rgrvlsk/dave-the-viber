@@ -4,6 +4,7 @@
    an ink rectangle blended with lighten: black turns ink, the bubble's white and grey stay (both lighter per channel). */
 :root {
   --sk-bubble: {{bubble}};
+  --sk-bubble-l: {{bubble_l}};
   --sk-fish: {{fish}};
   --sk-wood: {{counter}};
   --diff-deletion-foreground: #ff9a8a;
@@ -202,6 +203,16 @@
   --sk-c: #34468c;
   --sk-y: -166.5px;
 }
+/* A group line is one 36 px line among others on the slip: a tail from the bubble's bottom would point at the seam
+   with the next line. Its bubble's tail points left instead, its tip on the slip's edge at the line's middle. */
+[data-thread-item]:has(> [data-testid$=row-outline] .ml-auto :is(.lucide-shield-question-mark, .text-indigo-600, .text-guest-foreground))::before {
+  left: calc(anchor(right, -300px) - 3px);
+  top: calc(anchor(center) - 15px);
+  width: 42px;
+  height: 28px;
+  padding: 5px 9px 5px 15px;
+  background: linear-gradient(var(--sk-c) 0 0) content-box, var(--sk-m, var(--sk-atlas)) 0 var(--sk-y) / 18px auto no-repeat content-box, var(--sk-bubble-l) center / 42px 28px;
+}
 [data-thread-item]:has(.group\/sidebar-status-slot .lucide-shield-question-mark)::before,
 [data-thread-item]:has(> [data-testid$=row-outline] .ml-auto .lucide-shield-question-mark)::before {
   --sk-c: #7a4d00;
@@ -349,6 +360,11 @@
    stable hook but its button's data-sidebar-row="group:<shelf>:<id>"; re-check after app updates. */
 :where(li:has(> [data-sidebar-row^="group:"]), [data-thread-item]:has(> [data-testid$=row-outline])) {
   --sk-hang: var(--sk-tw);
+  /* The app paints hover, the open line and a multi-selection with the night's row tokens: on paper they are the
+     light hover tone and no fill (the open line is framed instead, like the open ticket). */
+  --contrast-sidebar-row-hover: #efe2c4;
+  --contrast-sidebar-row-active: #0000;
+  --contrast-sidebar-row-selected: #efe2c4;
   --sk-rail: linear-gradient(90deg, #0e1620 1px, #3d4852 0 2px, #eef3f6 0 3px, #a9b4bd 0 5px, #5d6872 0 6px, #0e1620 0);
   --sk-sheet: linear-gradient(var(--sk-edge) 0 0) left / 1px 100% content-box, linear-gradient(var(--sk-edge) 0 0) right / 1px 100% content-box, linear-gradient(var(--sk-paper) 0 0) content-box, linear-gradient(var(--sk-shade) 0 0) right 2px top 3px / 2px 100%;
 }
@@ -447,9 +463,6 @@ li.z-20:has(> [data-sidebar-row^="group:"])::after {
 [data-sidebar-row^="group:"].text-thread-group {
   color: var(--sk-pass);
 }
-:is([data-sidebar-row^="group:"], [data-testid$=row-outline]):hover {
-  background-color: var(--sk-paper-hover);
-}
 :is([data-sidebar-row^="group:"], [data-testid$=row-outline]):focus-visible {
   outline: 2px dashed var(--contrast-foreground);
   outline-offset: -3px;
@@ -458,12 +471,14 @@ li.z-20:has(> [data-sidebar-row^="group:"])::after {
 /* A member line: the tree is pencilled on the paper from the heading's chevron (x 32 px). */
 [data-thread-item] > [data-testid$=row-outline] {
   border-radius: 0;
+  box-shadow: none;
   color: var(--contrast-secondary-label);
   opacity: 1;
   padding-inline-start: 24px;
 }
 /* The app (0.1.16-nightly.5927+) draws rail and branch inside one faded span, inked by its text colour. */
 [data-thread-item]:has(> [data-testid$=row-outline]) > span[aria-hidden] {
+  z-index: 1;
   inset-inline-start: 32px;
   color: var(--sk-rule);
   opacity: 1;
@@ -496,7 +511,7 @@ li.z-20:has(> [data-sidebar-row^="group:"])::after {
   display: none;
 }
 [data-thread-item] > [data-testid$=row-outline][aria-current]:not([aria-current="false"]) {
-  box-shadow: inset 0 0 0 2px var(--sk-pass);
+  box-shadow: inset 0 0 0 2px var(--sk-pass), inset 0 0 0 4px var(--sk-paper), inset 0 0 0 5px color-mix(in srgb, var(--sk-pass) 45%, transparent);
 }
 /* The status stays beside the hover keys (the app hides it under them; keys with keyboard focus take room too), and
    a status icon the tickets have a sprite for prints that sprite in its ink: saucepan Working, dish Done, and so on.

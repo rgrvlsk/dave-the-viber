@@ -1180,3 +1180,23 @@ Local edition only (`/*bg*/`: block "Local edition: unsent drafts" in `extras.cs
   above ran at the same time and rebuilt HEAD after 7306611, so it carried this fix too: both machines hold the same
   build (json sha256 e7111ac4…). Mac mini backup `*.bak-2026-12-10b` is the 5980 deploy.
 - Sizes: full 59,879, lite 14,820, local 94,198.
+
+## App 0.1.16-nightly.6017: the issue badge on the counter (2026-12-10)
+- Update watch: 6004 → 6017 (61 commits), 0 missing hooks, no tokens. Control: the sidebar's linked-issue badge moved
+  into a shared `ThreadLinkedIssueBadgeControl` (same markup in the row: no theme change) and now also shows in the
+  composer's context strip (`BranchToolbarBranchSelector`, beside the PR badge) when a draft or new thread has linked
+  issues. In a thread with messages the branch sits in the details panel (`displayMode "panel"`), with no issue badge.
+- Bug: on the strip the badge text takes the app's state palette (`span.contents` + emerald / violet / zinc / red
+  tones); the strip inked only `button` and `svg`, so the text read 2.18 / 1.84 / 1.28 / 1.59:1 on the wood. The PR
+  badge on the strip has the same structure and had the same gap.
+- Fix (`extras.css`): `button span` added to the strip's ink rule. All tones 5.27:1 (= the branch label); the state
+  reads from the icon's shape (dot / slash / check). No account thread has linked issues: tested with simulated
+  badges built from the 6017 classes inside the real strip.
+- Checks (built-in browser 1280x800, local edition): check.js 0 invalid (198 rules), rows ok, openSlipClipped null;
+  accentscan 0 low (draft, thread, settings); sweep (draft, thread, palette, settings): unmatched rules are states not
+  shown. Light vs dark: 2,723 px before and after the fix, all pre-existing (the `sidebar-rail` 1 px line, ±3 levels,
+  and a sidebar zone). Before/after crop of the strip checked by eye.
+- Deployed c92d9fb under the deploy lock: this Mac (`t3_theme_set`, localcheck ok; live without injection the violet
+  span computes rgb(10,15,24)) and the Mac mini (sha equal: json c36194610a23…, webp 7c395da8a406…). Backups
+  `*.bak-2026-12-10c` on both. Not checked live on the Mac mini's own app.
+- Sizes: full 59,891, lite 14,820, local 94,210. Full still fails only the old 50,000 gallery cap.

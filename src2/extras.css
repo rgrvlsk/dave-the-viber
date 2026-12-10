@@ -1072,11 +1072,13 @@ svg.lucide[class*="loader"] {
 }
 /* Usage is the day's stamina board: limit cards like settings groups, big pixel numbers, and each meter a
    recessed gauge of lit segments in the provider's colour, the pace mark a pink pin; reset chips are navy tags.
-   Meters are found by label: "% left", or "% used" with Settings → Show usage consumed (app 0.1.16-nightly.6004). */
+   Meters are found by label: "% left", or "% used" with Settings → Show usage consumed (app 0.1.16-nightly.6004).
+   The provider title sits on the wallpaper like a settings group title: since app 0.1.16-nightly.5992 it is a
+   first-child div (title + info button), so only the later divs are cards. */
 [aria-label="Usage"] :is(section > div, header nav) {
   font-family: var(--sk-pixel);
 }
-[aria-label="Usage"] section > div {
+[aria-label="Usage"] section > div:not(:first-child) {
   border: 0;
   background: #303c54;
 }

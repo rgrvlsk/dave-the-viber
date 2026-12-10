@@ -1200,3 +1200,10 @@ Local edition only (`/*bg*/`: block "Local edition: unsent drafts" in `extras.cs
   span computes rgb(10,15,24)) and the Mac mini (sha equal: json c36194610a23…, webp 7c395da8a406…). Backups
   `*.bak-2026-12-10c` on both. Not checked live on the Mac mini's own app.
 - Sizes: full 59,891, lite 14,820, local 94,210. Full still fails only the old 50,000 gallery cap.
+
+## Usage: provider title back on the wallpaper (2026-12-10)
+- Roger: the provider name looked awkward. Cause: app 0.1.16-nightly.5992 wrapped the provider `h2` (and the new
+  info button) in a `div`, so `[aria-label="Usage"] section > div` painted the title row as a thin card band.
+  Fix (`extras.css`): `section > div:not(:first-child)`; the title keeps the dialog `h2` gold pixel type on the wall.
+- Checks (built-in browser 1280x800, injected full): both title rows transparent, title #f0cc90, cards unchanged.
+- Sizes: full 59,909, lite 14,820, local 94,228. Not deployed yet.

@@ -1154,3 +1154,7 @@ Local edition only (`/*bg*/`: block "Local edition: unsent drafts" in `extras.cs
 - Checks (built-in browser 1280x800, full and local): openSlipClipped false, no sideways scroll (scrollWidth =
   clientWidth 267), check.js 0 invalid (full 150, local 198), pixel row across the edge shows the akane frame.
 - Sizes: full 59,855, lite 14,820, local 94,174.
+- Deployed from a clean build of the commit (the working tree then held another thread's 6004 usage-meter edit in
+  `extras.css`, not deployed): this Mac (`t3_theme_set`, localcheck ok; live without injection: sidebar-content
+  `overflow-x: visible`, openSlipClipped false, no sideways scroll) and the Mac mini (sha equal). Backups
+  `*.bak-2026-12-10b` on both. Not checked live on the Mac mini's own app.

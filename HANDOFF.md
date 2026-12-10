@@ -1136,3 +1136,21 @@ Local edition only (`/*bg*/`: block "Local edition: unsent drafts" in `extras.cs
 - Deployed: this Mac (`t3_theme_set`, localcheck ok, files equal the build; live colours read back) and the Mac mini
   (sha equal; backups `*.bak-2026-12-10` on both). This deploy also carries "Settled groups on the spike".
 - Sizes: full 59,762, lite 14,727, local 94,081.
+
+## App 0.1.16-nightly.6004: the open slip's right edge (2026-12-10)
+- Bug (Roger's screenshot): the open slip (translate 20 px) lost its right frame at the sidebar's edge. Cause: app
+  commit c3c0c17bf4 (#51915, first in 5980, missed by that check) put `overflow-x: clip` on
+  `[data-slot="sidebar-content"]` so 44 px touch hit areas cannot scroll the list sideways.
+- Fix (`core.css`): `@media (pointer: fine)` + expanded sidebar → `overflow-x: visible` on sidebar-content. The hit
+  areas exist only with a coarse pointer (Button `pointer-coarse:after:min-w-11`), so the app's touch fix stays.
+  Cost kept: with a coarse primary pointer the open slip's right frame stays cut.
+- Ponytail limit: if the app ever sets a non-visible `overflow-y` on sidebar-content, `overflow-x: visible` computes
+  to `auto` and the list can scroll sideways; `check.js` `sidewaysScroll` shows it.
+- Fable Medium pass (Roger approved, pre-deploy): "ship it". It corrected the hit-area mechanism in the comment and
+  asked for `openSlipClipped: null` when no open slip is in view and the `sidewaysScroll` check; verdict unchanged. `overflow-clip-margin` was
+  tried live and does nothing: Chromium ignores it unless both axes clip.
+- Judge: `fx/check.js` now returns `openSlipClipped` (null if no open slip in view; hit test at the open slip's right frame; hit testing honours
+  clipping). Verified true with the app clip forced back, false with the fix.
+- Checks (built-in browser 1280x800, full and local): openSlipClipped false, no sideways scroll (scrollWidth =
+  clientWidth 267), check.js 0 invalid (full 150, local 198), pixel row across the edge shows the akane frame.
+- Sizes: full 59,855, lite 14,820, local 94,174.

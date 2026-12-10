@@ -83,5 +83,14 @@
       .filter((e) => { const r = e.getBoundingClientRect(); return getComputedStyle(e).visibility === "hidden" || keys.some((k) => !(k.right <= r.left || k.left >= r.right || k.bottom <= r.top || k.top >= r.bottom)); }).length;
     return row;
   });
+  // The open slip sticks out past the sidebar's edge; an app clip there cut its frame (0.1.16-nightly.5980).
+  // Hit testing honours overflow clipping, so its right frame must be hittable. null: no open slip in view
+  // (true can also mean something covers that point: look before you fix). sidewaysScroll: the list must not scroll
+  // sideways (the theme lifts the app's overflow-x clip on sidebar-content).
+  const open = document.querySelector('[data-state="expanded"] [data-thread-item] > [data-testid$=row-card][aria-current]:not([aria-current="false"])');
+  out.openSlipClipped = null;
+  if (open) { const r = open.getBoundingClientRect(); if (r.bottom > 0 && r.top < innerHeight) out.openSlipClipped = !open.contains(document.elementFromPoint(r.right - 2, r.top + r.height / 2)); }
+  const vp = document.querySelector('[data-slot="sidebar-inner"] [data-slot$=a-viewport]');
+  out.sidewaysScroll = vp ? vp.scrollWidth > vp.clientWidth : null;
   return out;
 })()

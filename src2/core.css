@@ -223,6 +223,15 @@ ul:has(> [data-thread-item].z-20) {
   -webkit-mask: none;
   mask: none;
 }
+/* App 0.1.16-nightly.5980 clips the list sideways (sidebar-content overflow-x: clip) so its 44 px touch hit areas
+   cannot scroll it; that cut the slip at the sidebar's edge. Those hit areas exist only with a coarse pointer
+   (Button: pointer-coarse:after:min-w-11), so with a fine one the list may overflow again. overflow-clip-margin
+   does not help: Chromium ignores it unless both axes clip. */
+@media (pointer: fine) {
+  [data-state="expanded"] [data-slot="sidebar-content"] {
+    overflow-x: visible;
+  }
+}
 [data-state="expanded"] [data-thread-item]:has(> [data-testid$=row-card][aria-current]:not([aria-current="false"])) {
   z-index: 21;
   content-visibility: visible;

@@ -1586,8 +1586,10 @@ svg.lucide[class*="loader"] {
   --accent: #e2a866;
   --contrast-accent: var(--accent);
 }
+/* `button span`: PR and issue badges (issue badge since app 0.1.16-nightly.6017) tint their text with the app's state
+   palette, 1.3-2.2:1 on the wood; the state reads from the icon's shape. */
 [data-slot$=t-strip],
-[data-slot$=t-strip] :is(button, svg, [data-composer-context-control]) {
+[data-slot$=t-strip] :is(button, button span, svg, [data-composer-context-control]) {
   color: #0a0f18;
 }
 [data-slot$=t-strip] svg {

@@ -481,7 +481,8 @@ li:has(> [data-sidebar-row^="group:settled:"])::after {
   letter-spacing: 0.04em;
   text-transform: uppercase;
 }
-[data-sidebar-row^="group:"].text-thread-group {
+/* Since 0.1.16-nightly.5980 only the other groups' headings carry the faded ink class. */
+[data-sidebar-row^="group:"]:not([class*="text-sidebar-foreground/75"]) {
   color: var(--sk-pass);
 }
 :is([data-sidebar-row^="group:"], [data-testid$=row-outline]):focus-visible {
@@ -504,7 +505,7 @@ li:has(> [data-sidebar-row^="group:settled:"])::after {
   color: var(--sk-rule);
   opacity: 1;
 }
-[data-thread-item]:has(> [data-testid$=row-outline]) > span.text-thread-group {
+[data-thread-item]:has(> [data-testid$=row-outline]) > span.opacity-40 {
   color: var(--sk-pass);
 }
 [data-thread-item]:has(> [data-testid$=row-outline]) > span[aria-hidden] > span {
@@ -516,6 +517,10 @@ li:has(> [data-sidebar-row^="group:settled:"])::after {
 }
 [data-thread-item] > [data-testid$=row-outline] span[aria-hidden] svg {
   opacity: 1;
+}
+/* The "No project" mark goes gray-400 in OS dark (2:1 on the paper): it takes the line's ink. */
+[data-thread-item] > [data-testid$=row-outline] svg.text-gray-600 {
+  color: inherit;
 }
 /* Claude's mark ships in #d97757 (2.8:1 on the paper, 1.6:1 on kraft): a darker terracotta holds 3:1 on every paper. */
 [data-thread-item] svg[class*="fill-[#d97757]"] {

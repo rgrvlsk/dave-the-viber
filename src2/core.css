@@ -54,6 +54,25 @@ body {
 html[data-theme-id] [data-app-sidebar] {
   border-color: color-mix(in srgb, var(--contrast-sidebar-foreground) 8%, transparent);
 }
+/* The dialog backdrop veils the bar at 60% in light and 64% in dark: always the dark one. */
+.dialog-backdrop {
+  background: color-mix(in srgb, var(--background) 64%, transparent);
+}
+/* Segmented toggles (Environments map/list) take the app's dark hover and pressed fills in both modes. */
+[data-slot="toggle"][data-variant="segmented"]:hover {
+  background: color-mix(in oklab, var(--input) 32%, transparent);
+}
+[data-slot="toggle"][data-variant="segmented"][data-pressed] {
+  background: color-mix(in oklab, var(--input) 72%, transparent);
+}
+/* Search fields (input groups) too: the dark fill and its top light line. */
+[data-slot="input-group"] {
+  background-color: color-mix(in oklab, var(--input) 32%, transparent);
+  background-clip: border-box;
+}
+[data-slot="input-group"]:not(:has(:disabled, :focus-visible, [aria-invalid="true"]))::before {
+  box-shadow: 0 -1px color-mix(in oklab, #fff 6%, transparent);
+}
 
 /* Paper and ink, shared by tickets, slips, the order slip and the order pad (local: also its unsent pages). */
 /*bg*/[data-testid="sidebar-draft-row"],/*/bg*/

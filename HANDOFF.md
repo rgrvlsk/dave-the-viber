@@ -1158,3 +1158,25 @@ Local edition only (`/*bg*/`: block "Local edition: unsent drafts" in `extras.cs
   `extras.css`, not deployed): this Mac (`t3_theme_set`, localcheck ok; live without injection: sidebar-content
   `overflow-x: visible`, openSlipClipped false, no sideways scroll) and the Mac mini (sha equal). Backups
   `*.bak-2026-12-10b` on both. Not checked live on the Mac mini's own app.
+
+## App 0.1.16-nightly.6004: Usage meters in "used" mode (2026-12-10)
+- Update watch: 5980 → 6004 (72 commits), 0 missing hooks, no tokens. Controls: Search projects moved into the new
+  `SidebarProjectScopeMenu` (now a virtualized list, same markup: themed, checked live); Settings → Display → Show
+  usage consumed (new client setting); an info button on Usage provider headings with an external usage note (not
+  shown on this account). Also seen: threads fade instead of sliding when they enter or leave Working
+  (`data-sidebar-section`, no theme hook); header icon buttons widen only for touch.
+- Bug: with Show usage consumed, meter labels read "% used". A window with no even pace (no duration or no reset
+  time) then has no "left" in its label, and the Usage gauge rules (`button[aria-label*="left"]`) missed it: plain
+  app bar (transparent, opacity 0.35, no segments). Windows with a pace still matched through "% of the window left".
+  Fix (`extras.css`): `button:is([aria-label*="left"], [aria-label*="used"])`. The fill is now an inner
+  `.opacity-35` inside an `overflow-hidden` wrapper; the descendant selector still reaches it.
+- Checks (built-in browser 1280x800): setting toggled on in this browser, then back off; meter relabelled "% used"
+  without pace: installed theme bg transparent / opacity 0.35 / no mask → after fix #1d2536 / 0.9 / segments; the 4
+  real meters themed in both modes; light = dark on the meters and header (0 px); check.js 0 invalid (full 150,
+  local 198), openSlipClipped false; accentscan 0 low; sweep (usage, projects menu, draft, thread, palette, settings):
+  unmatched rules are states not shown. Scratch build of HEAD + the fix equals `out2/`. Lite validator ok; full only
+  fails the old 50,000 gallery cap.
+- Deployed: this Mac (`t3_theme_set`, localcheck ok) and the Mac mini (sha equal to the build). The open slip deploy
+  above ran at the same time and rebuilt HEAD after 7306611, so it carried this fix too: both machines hold the same
+  build (json sha256 e7111ac4…). Mac mini backup `*.bak-2026-12-10b` is the 5980 deploy.
+- Sizes: full 59,879, lite 14,820, local 94,198.

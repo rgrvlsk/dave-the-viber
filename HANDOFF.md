@@ -1207,3 +1207,23 @@ Local edition only (`/*bg*/`: block "Local edition: unsent drafts" in `extras.cs
   Fix (`extras.css`): `section > div:not(:first-child)`; the title keeps the dialog `h2` gold pixel type on the wall.
 - Checks (built-in browser 1280x800, injected full): both title rows transparent, title #f0cc90, cards unchanged.
 - Sizes: full 59,909, lite 14,820, local 94,228. Not deployed yet.
+
+## App 0.1.16-nightly.6030: one look for backdrops, segmented toggles and search fields (2026-12-11)
+- Update watch: 6017 → 6030 (58 commits), 0 missing hooks, no tokens. The flagged control is a removal: the Labs
+  "Linked environments" toggle is gone (linked environments are always on), so Settings → Environments always shows
+  its Map/List toggle and "Find a machine" field. Other theme-relevant change: settled group lines (`row-outline`)
+  now dim the project icon (`opacity-40 grayscale`), but only when the row layout shows `projectIcon`; Roger's layout
+  hides it, so not visible. Known limit: if shown, it stays at the app's 40% (slim settled rows get 0.85).
+- Bug (old, found by the light/dark diff on the Environments page): the app paints three surfaces with `dark:`
+  variants, so light differed from dark: `.dialog-backdrop` (60% vs 64%, every dialog and the palette, ±5 levels),
+  segmented toggles (`[data-slot=toggle][data-variant=segmented]`, pressed: `bg-background` vs `bg-input/72`) and
+  input groups (`bg-background` + black line vs `bg-input/32` + white 6% top line). Present since at least 5905.
+- Fix (`core.css`, all editions): the three take the app's dark values in both modes.
+- Checks (built-in browser 1280x800, local edition): check.js 0 invalid (201 rules); accentscan 0 low (draft,
+  thread, palette, Settings Labs and Environments); sweep: unmatched rules are states not shown. Environments page
+  light vs dark: 591,832 px before, 199 px ±1 after (the known `sidebar-rail` line). Dark before vs after: 0 px;
+  cmp.js HEAD vs fix in dark: thread 0, palette 0, Environments 1 (same paint). Light palette: only the backdrop.
+- Deployed 2275477 under the deploy lock: this Mac (`t3_theme_set`, localcheck ok) and the Mac mini (sha equal:
+  json f096321b369f…, webp 7c395da8a406…). Backups `*.bak-2026-12-11` on both. This deploy also ships the Usage
+  title fix (34196e0). Not checked live on the Mac mini's own app.
+- Sizes: full 60,385, lite 15,296, local 94,704. Full still fails only the old 50,000 gallery cap.

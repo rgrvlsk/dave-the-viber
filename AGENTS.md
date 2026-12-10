@@ -59,7 +59,13 @@ Owner: Roger (CTO, Tres65). Answer in Catalan, short sentences, result first.
    The minifier nests consecutive rules that share a selector prefix (`NEST` in `build2.py`, per edition; False = flat).
    It refuses nested output that does not expand to the flat CSS, and any edition over its size limit.
 2. Test (next section) before publishing.
-3. Publish locally: copy both files of `out2/local/` to `~/.t3/userdata/themes/` (they already carry the themeId
+3. Deploy lock (2026-12-10: two threads deployed both machines at the same minute and shared a backup suffix). Before
+   any deploy: `mkdir .git/deploy.lock && echo "<thread title> $(date)" > .git/deploy.lock/owner`. If `mkdir` fails,
+   read `owner` and wait for that thread to finish (`t3_thread_wait`); if it is idle and the lock is older than 30 min,
+   ask Roger before you remove it. Holding the lock: commit first, deploy only what HEAD builds (`git status` clean
+   for `src2/` and `out2/`, or a scratch build of HEAD), check every exit code (macOS `cp -n` exits 1 when the backup
+   exists), then `rm -r .git/deploy.lock` after the deploy is verified, also when it failed.
+4. Publish locally: copy both files of `out2/local/` to `~/.t3/userdata/themes/` (they already carry the themeId
    names), then call `t3_theme_set` with `themeId: "dave-the-viber"` and no
    payload. Verify both server files equal the build, and `python3 -I tools/localcheck.py ~/.t3/userdata/themes`
    (the local CSS ends with `/*atlas <sha>*/` of its image: a .json and .webp from different builds cut wrong sprites). Galleries get `out2/full.json` (no image file travels).

@@ -1071,7 +1071,8 @@ svg.lucide[class*="loader"] {
   box-shadow: inset 2px 2px 0 #0e1620, inset -1px -1px 0 #3f4c69;
 }
 /* Usage is the day's stamina board: limit cards like settings groups, big pixel numbers, and each meter a
-   recessed gauge of lit segments in the provider's colour, the pace mark a pink pin; reset chips are navy tags. */
+   recessed gauge of lit segments in the provider's colour, the pace mark a pink pin; reset chips are navy tags.
+   Meters are found by label: "% left", or "% used" with Settings → Show usage consumed (app 0.1.16-nightly.6004). */
 [aria-label="Usage"] :is(section > div, header nav) {
   font-family: var(--sk-pixel);
 }
@@ -1082,20 +1083,20 @@ svg.lucide[class*="loader"] {
 [aria-label="Usage"] .text-3xl {
   font-weight: 400;
 }
-[aria-label="Usage"] button[aria-label*="left"] {
+[aria-label="Usage"] button:is([aria-label*="left"], [aria-label*="used"]) {
   background-color: #1d2536 !important;
   box-shadow: inset 2px 2px 0 #0e1620, inset -2px -2px 0 #3f4c69;
 }
-[aria-label="Usage"] button[aria-label*="left"] .opacity-35 {
+[aria-label="Usage"] button:is([aria-label*="left"], [aria-label*="used"]) .opacity-35 {
   opacity: 0.9;
   mask: repeating-linear-gradient(90deg, #000 0 6px, #0000 0 8px);
 }
-[aria-label="Usage"] button[aria-label*="left"] > span.w-0\.5 {
+[aria-label="Usage"] button:is([aria-label*="left"], [aria-label*="used"]) > span.w-0\.5 {
   width: 4px;
   background: #e4106c;
   box-shadow: 0 0 0 1px #11131a;
 }
-[aria-label="Usage"] button[aria-label*="left"] span.ms-auto {
+[aria-label="Usage"] button:is([aria-label*="left"], [aria-label*="used"]) span.ms-auto {
   background: #18243c;
   box-shadow: 0 0 0 1px #e4b460;
 }

@@ -1111,4 +1111,28 @@ Local edition only (`/*bg*/`: block "Local edition: unsent drafts" in `extras.cs
   dark = light 0 px and local = full 0 px on the group and the slips below. Lite validator ok; full validator only
   fails the old 50,000 gallery cap.
 - Sizes: full 59,712, lite 14,727, local 94,031.
-- Not deployed yet.
+- Deployed 2026-12-10 with the 5980 fix below (same build).
+
+## App 0.1.16-nightly.5980: the active group's akane (2026-12-10)
+- Update watch: 5954 → 5980 (63 commits), no missing hooks, no tokens; 19 control lines, mostly the new subagents
+  panel (`ThreadSubagentsPanel`, `SideThreadPane` in the right panel) and MCP sign-in prompts.
+- Bug (from the update, commit be3879c8fc "thread group names match thread title colors"): the app removed
+  `--thread-group` and `.text-thread-group`. The active group's heading and its pencilled tree line lost their akane
+  (both showed the plain ink / #b9a47a rule). Fix (`extras.css`): the heading is akane unless it carries
+  `text-sidebar-foreground/75` (the app's class for the other groups); the tree span is akane when `.opacity-40`
+  (active group; others `.opacity-20`). Class-based: re-check after app updates.
+- Bug (older, found in the light/dark diff): the "No project" mark on a group line (`svg.text-gray-600
+  dark:text-gray-400`) was gray-400 in OS dark, about 2:1 on the paper, and differed from light. Fix: it inherits the
+  line's ink. Ticket cards already inked it.
+- Not changed: subagents panel and side thread pane sit on the night seigaiha wall with the beam tab bar, order slip and
+  order-pad composer; row hover (`bg-accent/60`) and the row tooltip are themed; Advanced settings rows are now square
+  (app change, fits). Panel text contrast ok (scan.js: 0 low in the panel).
+- Checks (built-in browser 1280x800): before/after screenshots of the group (akane heading + tree back, #c2412b, others
+  #b9a47a, as on 5927); check.js 0 invalid (full 149, local 197); accentscan 0 low (38–40) on the subagents panel and
+  side pane; scan.js 0 low in the panel; light = dark on the panel (0 px) and the groups (max 2/255 dither); local =
+  full on the groups (the facade header differs by design); sweep (subagents, side pane, settings Advanced, draft,
+  settled, palette, picker): unmatched rules are states not shown. Lite validator ok; full validator only fails the
+  old 50,000 gallery cap.
+- Deployed: this Mac (`t3_theme_set`, localcheck ok, files equal the build; live colours read back) and the Mac mini
+  (sha equal; backups `*.bak-2026-12-10` on both). This deploy also carries "Settled groups on the spike".
+- Sizes: full 59,762, lite 14,727, local 94,081.

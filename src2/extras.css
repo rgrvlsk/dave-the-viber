@@ -413,6 +413,10 @@ li:has(> [data-sidebar-parent^="group:settled:"]) > [data-testid$=row-outline] {
   width: auto;
   margin-left: 16px;
 }
+/* Since 0.1.16-nightly.6068 every member line shows its project mark, dimmed to 40% in Settled: 0.85 like the slips. */
+[data-sidebar-parent^="group:settled:"] .opacity-40.grayscale {
+  opacity: 0.85;
+}
 li:has(> :is([data-sidebar-row^="group:snoozed:"], [data-sidebar-parent^="group:snoozed:"])),
 li.z-20:has(> [data-sidebar-row^="group:"]),
 [data-thread-item].z-20:has(> [data-testid$=row-outline]) {
@@ -525,16 +529,6 @@ li:has(> [data-sidebar-row^="group:settled:"])::after {
 /* Claude's mark ships in #d97757 (2.8:1 on the paper, 1.6:1 on kraft): a darker terracotta holds 3:1 on every paper. */
 [data-thread-item] svg[class*="fill-[#d97757]"] {
   fill: #9c4728;
-}
-/* The model's name (shown only when members differ) prints small and replaces the provider mark, so the title
-   keeps most of the line; beside a wake time or the Woke key the mark comes back instead of the name. */
-[data-thread-item] > [data-testid$=row-outline] > div > span:has(> span[aria-hidden]) {
-  max-width: 32%;
-  font: 0.75rem var(--sk-cond);
-}
-[data-thread-item] > [data-testid$=row-outline]:not(:has(.ml-auto > span:first-child > :is(.tabular-nums, button))) span[aria-hidden]:has(> .truncate) > span:first-child:not(.truncate),
-[data-thread-item] > [data-testid$=row-outline]:has(.ml-auto > span:first-child > :is(.tabular-nums, button)) span[aria-hidden]:has(> span:not(.truncate)) > .truncate {
-  display: none;
 }
 [data-thread-item] > [data-testid$=row-outline][aria-current]:not([aria-current="false"]) {
   box-shadow: inset 0 0 0 2px var(--sk-pass), inset 0 0 0 4px var(--sk-paper), inset 0 0 0 5px color-mix(in srgb, var(--sk-pass) 45%, transparent);

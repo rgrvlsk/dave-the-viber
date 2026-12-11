@@ -1206,7 +1206,7 @@ Local edition only (`/*bg*/`: block "Local edition: unsent drafts" in `extras.cs
   info button) in a `div`, so `[aria-label="Usage"] section > div` painted the title row as a thin card band.
   Fix (`extras.css`): `section > div:not(:first-child)`; the title keeps the dialog `h2` gold pixel type on the wall.
 - Checks (built-in browser 1280x800, injected full): both title rows transparent, title #f0cc90, cards unchanged.
-- Sizes: full 59,909, lite 14,820, local 94,228. Not deployed yet.
+- Sizes: full 59,909, lite 14,820, local 94,228. Deployed with 2275477 (next section); both machines checked 2026-12-11: json sha f096321b369f…
 
 ## App 0.1.16-nightly.6030: one look for backdrops, segmented toggles and search fields (2026-12-11)
 - Update watch: 6017 → 6030 (58 commits), 0 missing hooks, no tokens. The flagged control is a removal: the Labs

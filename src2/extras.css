@@ -1223,10 +1223,21 @@ svg.lucide[class*="loader"] {
     margin-bottom: 5px;
     border-bottom: 2px dotted #b3a08c;
   }
+  /* Since Nightly 2026-12-11 the shortcut holds one kbd cap per key: here they read as one printed price. */
   & [data-slot="command-shortcut"] {
     align-self: start;
+    gap: 0;
     color: #a01e55;
     font: 13px/20px var(--sk-pixel);
+    & [data-slot="kbd"] {
+      min-width: 0;
+      height: auto;
+      padding: 0;
+      background: none;
+      box-shadow: none;
+      color: inherit;
+      font: inherit;
+    }
   }
 }
 /* The provider column is the allergen key: under the round badges hangs a ribbon down to the foot of the card,

@@ -1227,3 +1227,23 @@ Local edition only (`/*bg*/`: block "Local edition: unsent drafts" in `extras.cs
   json f096321b369f…, webp 7c395da8a406…). Backups `*.bak-2026-12-11` on both. This deploy also ships the Usage
   title fix (34196e0). Not checked live on the Mac mini's own app.
 - Sizes: full 60,385, lite 15,296, local 94,704. Full still fails only the old 50,000 gallery cap.
+
+## App 0.1.16-nightly.6055: drinks menu prices (2026-12-11)
+- Update watch: 6030 → 6055 (140 commits), 0 missing hooks, no tokens. Flagged controls: Voice settings moved and
+  rebuilt (`VoiceSettingsPanel`, same select/switch/field parts), Tools settings MCP on/off actions, composer speech
+  button rework (mic joined with send in `data-composer-joined-actions`), a global voice indicator (only while
+  dictating; not seen), `aria-label` on the draft hero trigger, forced-colors-only changes in `switch` and `command`.
+  All looked right with the installed theme (draft, thread, Voice, Tools).
+- Bug: `CommandShortcut` is now a `KbdGroup` with one `kbd` per key (`⌥⌘N` → three caps). The popup key-cap rule
+  (`[data-slot$="popup"] [data-slot="kbd"]`) then painted the drinks menu prices as light caps.
+- Fix (`extras.css`): inside the drinks menu the shortcut's `kbd` children drop cap, padding and size and inherit the
+  granat pixel price (13px, #a01e55, gap 0). Kept on purpose: the main palette's shortcuts now show as pixel key caps,
+  the same caps as its footer (Navigate / Enter / Esc); before 6055 they were plain app text.
+- Checks (built-in browser 1280x800, local edition): check.js 0 invalid (201 rules), openSlipClipped false; accentscan
+  0 low (drinks, palette, draft, thread, Settings Voice and Tools); sweep: unmatched rules are states not shown (their
+  hooks are still in the 6055 source). Drinks menu dark vs light: only the search caret differs; outside the palette
+  the known `sidebar-rail` line. Before/after screenshots of the drinks menu checked by eye. Live after deploy without
+  injection: price kbd transparent, #a01e55, no shadow.
+- Deployed 307a0d8 under the deploy lock: this Mac (`t3_theme_set`, localcheck ok) and the Mac mini (sha equal: json
+  8a1593b29727…, webp 7c395da8a406…). Backups `*.bak-2026-12-11b` on both. Not checked live on the Mac mini's own app.
+- Sizes: full 60,503, lite 15,296, local 94,822. Full still fails only the old 50,000 gallery cap.

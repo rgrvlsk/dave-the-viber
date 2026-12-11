@@ -1247,3 +1247,24 @@ Local edition only (`/*bg*/`: block "Local edition: unsent drafts" in `extras.cs
 - Deployed 307a0d8 under the deploy lock: this Mac (`t3_theme_set`, localcheck ok) and the Mac mini (sha equal: json
   8a1593b29727…, webp 7c395da8a406…). Backups `*.bak-2026-12-11b` on both. Not checked live on the Mac mini's own app.
 - Sizes: full 60,503, lite 15,296, local 94,822. Full still fails only the old 50,000 gallery cap.
+
+## App 0.1.16-nightly.6068: settled group project marks (2026-12-11)
+- Update watch: 6055 → 6068 (84 commits), 0 missing hooks, no tokens. Flagged controls, all fine with the installed
+  theme: the group heading's "…" key now sits over the member count (absolute span, shows on hover; the count fades),
+  a new pull-request count (glyph + number, `text-secondary-label`) on group headings (simulated: same ink as the
+  count), `PageEmptyState` on Settings → Projects / Scheduled tasks / Archive, PR detail approval badge (not seen),
+  forced-colors-only menu/select highlights. Dropdown glass now forces an opaque `--popover`: menus unchanged.
+- Bug: member lines (`row-outline`) now always show the project mark, and in Settled the app dims it to
+  `opacity-40 grayscale` (the known limit of the 6030 section, now triggered): the mark nearly vanished on #d9c9a3.
+  The app also dropped the model name from member lines (provider mark moved to the end of line 2, which is now
+  always kept): the theme's name/mark swap rules no longer matched anything (sweep).
+- Fix (`extras.css`): `[data-sidebar-parent^="group:settled:"] .opacity-40.grayscale` → 0.85, like the settled slips;
+  the dead model-name rules removed.
+- Checks (built-in browser 1280x800, local edition): check.js 0 invalid (202 rules); accentscan 0 low (draft, group
+  menu, palette, thread, Settings General); sweep (draft, group menu, palette, thread, settings, Settled): the only
+  rules that changed meaning were the model-name ones; the rest are states not shown. Light vs dark (motion frozen,
+  Settled group open): sidebar only the known `sidebar-rail` line, plus ±6 levels on the bill's gradient. Before/after
+  crops of the Settled group checked by eye. Live after deploy without injection: new rule present, old gone.
+- Deployed 56b4eaa under the deploy lock: this Mac (`t3_theme_set`, localcheck ok) and the Mac mini (sha equal: json
+  64f7fd20d059…, webp 7c395da8a406…). Backups `*.bak-2026-12-11c` on both. Not checked live on the Mac mini's own app.
+- Sizes: full 60,248, lite 15,296, local 94,567. Full still fails only the old 50,000 gallery cap.

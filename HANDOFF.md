@@ -1271,3 +1271,28 @@ Local edition only (`/*bg*/`: block "Local edition: unsent drafts" in `extras.cs
 
 ## App 0.1.17-nightly.6158: nothing to fix (2026-12-13)
 - Update watch 6068 → 6158 (252 commits), 0 missing hooks, no tokens. Checked live (built-in browser 1280x800, local edition injected): check.js 0 invalid (202 rules); accentscan 0 low (draft, thread, palette, Settings General/Chat/Labs); sweep (draft, thread, palette, find, Settings Tools/General/Chat/Labs/Providers, Settled, drinks menu, a working thread): unmatched rules are states not shown, their hooks unchanged in the 6158 source. New controls all fine with the installed theme: the shared `FindBar` (⌘F "Find in current thread", top right over the bill, which moves down; dark field like the other input groups; dark vs light max 1 level), Settings Chat "Resize image attachments" and Labs "Background compaction" switches, provider "Display name" field, the composer's mic/send capsule split (no theme rule used it), the MCP-failure dot on the footer Settings key (simulated: amber dot with a navy ring on the cream cap). Not seen: project-folder `data-thread-move-over` ring (thread drag onto a folder), PR/file-selection toolbars, toast portals in pop-out windows (same `data-slot`). Other changes are forced-colors only. Known: accentscan takes ~10 s on a long thread (77 ms per probe append); close the find bar before evaluating.
+
+## App 0.1.17-nightly.6235: filled status icons (2026-12-15)
+- Update watch: 6158 → 6235 (213 commits), 0 missing hooks, no tokens. The flagged controls were mostly aria-label
+  moves. The theme-relevant change was not flagged: `TopStatusIcon` now draws filled SVGs (`FilledGlyphIcon`, a mask
+  cuts the glyph) with no `lucide-*` class, except Working (`circle-dashed`) and Waiting (`circle-dot-dashed`). Woke
+  moved from `text-warning-foreground` to `text-info-foreground` and is now a plain status span (Dismiss moved into
+  the snooze key's menu, whose label reads "Woke from snooze"). New status "Needs you" (`action`, indigo, like Input).
+- Bug: Approval lost its bubble and printed the sprite plus the app icon; Woke looked like Working (blue, no alarm
+  bubble); Failed and Limited printed two icons; group lines showed the app's icons instead of the sprites.
+- Fix (`core.css`, `extras.css`): the stamp hides any `svg`; the colour class picks the sprite; only approval
+  (`[d="M12 8v4M12 16h.01"]`) and Woke (`[d="M12 9.5V13l2.25 2"]`) are told apart by glyph path. Woke keeps its
+  amber stamp, tint, alarm bubble and amber snooze key. The dead Woke-button rules are removed. New Ctrl+Tab
+  recent-threads list (`command-overlay-popup`, desktop only) gets the palette's menu card, and Request/Input inks
+  readable on it (they were 1.4–1.6:1).
+- Checks (built-in browser 1280x800, local edition; states simulated by swapping status markup): before/after
+  screenshots of tickets and group lines; check.js 0 invalid on lite/full/local; light vs dark: only the known
+  `sidebar-rail` line; accentscan 0 low (draft, palette); sweep (draft, thread, palette, group menu, Settings
+  General/Labs/Archive/Projects): unmatched rules are states not shown. Simulated switcher statuses ≥ 4.9:1.
+  Not seen: the real switcher (desktop only), project icon picker (group menu items were disabled here), Labs
+  "Group color background" (off; it paints the outline row's `::before`, which attention group lines use for
+  their bubble). Snooze key with label "Woke from snooze" checked: amber, alarm sprite.
+- Deployed 5c04ceb under the deploy lock: this Mac (`t3_theme_set`, localcheck ok, live without injection: new rules
+  present) and the Mac mini (sha equal: json 404763ce0e3f…, webp 7c395da8a406…). Backups `*.bak-2026-12-15` on both.
+  Not checked live on the Mac mini's own app.
+- Sizes: full 60,113, lite 15,094, local 94,449. Full still fails only the old 50,000 gallery cap.

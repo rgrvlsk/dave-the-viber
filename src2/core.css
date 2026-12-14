@@ -375,7 +375,7 @@ ul:has(> [data-thread-item].z-20) {
 }
 
 /* Status: a rubber stamp, sprite + word, slightly crooked. */
-[data-thread-item] .group\/sidebar-status-slot > span:first-child > :is(span, button),
+[data-thread-item] .group\/sidebar-status-slot > span:first-child > span,
 [data-thread-item] [data-testid^=sidebar-draft-i] {
   --sk-c: var(--sk-waiting);
   gap: 0.25rem;
@@ -396,11 +396,11 @@ ul:has(> [data-thread-item].z-20) {
 [data-thread-item] .group\/sidebar-status-slot > span:first-child > span > span[aria-hidden] {
   text-transform: none;
 }
-[data-thread-item] .group\/sidebar-status-slot > span:first-child > :is(span, button) > svg.lucide,
+[data-thread-item] .group\/sidebar-status-slot > span:first-child > span > svg,
 [data-thread-item] [data-testid^=sidebar-draft-i] > svg {
   display: none;
 }
-[data-thread-item] .group\/sidebar-status-slot > span:first-child > :is(span, button)::before,
+[data-thread-item] .group\/sidebar-status-slot > span:first-child > span::before,
 [data-thread-item] [data-testid^=sidebar-draft-i]::before {
   content: "";
   flex: none;
@@ -410,14 +410,9 @@ ul:has(> [data-thread-item].z-20) {
   -webkit-mask: var(--sk-m, var(--sk-atlas)) 0 calc(6px - var(--sk-y, 5px)) / 12px auto no-repeat;
   mask: var(--sk-m, var(--sk-atlas)) 0 calc(6px - var(--sk-y, 5px)) / 12px auto no-repeat;
 }
-[data-thread-item] .group\/sidebar-status-slot > span:first-child > button:is(:hover, :focus-visible) {
-  background: color-mix(in srgb, var(--sk-c) 22%, var(--sk-stamp, var(--sk-paper)));
-}
-[data-thread-item] .group\/sidebar-status-slot > span:first-child > button:focus-visible {
-  box-shadow: inset 0 0 0 2px currentColor;
-  text-decoration: underline;
-}
-[data-thread-item] .group\/sidebar-status-slot > span:first-child > .text-warning-foreground:has(> .lucide-shield-question-mark) {
+/* The app's status icons carry no class: approval (shield) and Woke (alarm, the info colour since 0.1.17-nightly.6235)
+   are told apart by their glyph path. Woke keeps its amber stamp. */
+[data-thread-item] .group\/sidebar-status-slot > span:first-child > .text-warning-foreground:has(> svg [d="M12 8v4M12 16h.01"]) {
   --sk-c: var(--sk-approval);
   --sk-m: var(--sk-i-approval);
   --sk-y: 4.5px;
@@ -437,7 +432,7 @@ ul:has(> [data-thread-item].z-20) {
 [data-thread-item] .group\/sidebar-status-slot > span:first-child > .text-muted-foreground {
   --sk-c: var(--sk-waiting);
 }
-[data-thread-item] .group\/sidebar-status-slot > span:first-child > .text-warning-foreground:has(> .lucide-circle-alert) {
+[data-thread-item] .group\/sidebar-status-slot > span:first-child > .text-warning-foreground {
   --sk-c: var(--sk-approval);
   --sk-y: 86px;
 }
@@ -467,7 +462,7 @@ ul:has(> [data-thread-item].z-20) {
   --sk-c: var(--sk-failed);
   --sk-y: 74.5px;
 }
-[data-thread-item] .group\/sidebar-status-slot > span:first-child > .text-warning-foreground:has(> .lucide-alarm-clock) {
+[data-thread-item] .group\/sidebar-status-slot > span:first-child > .text-info-foreground:has(> svg [d="M12 9.5V13l2.25 2"]) {
   --sk-c: var(--sk-approval);
   --sk-y: 146px;
 }
@@ -531,11 +526,11 @@ ul:has(> [data-thread-item].z-20) {
   height: 0.875rem !important;
 }
 /*bg*/[data-testid="sidebar-draft-row"] .ml-auto > button svg,[data-thread-item] [aria-label$="in thread"] svg,/*/bg*/
-[data-thread-item] .group\/sidebar-status-slot > span:nth-child(n+2) > button:is([aria-label^="Settle"], [aria-label^="Snooze"], [aria-label^="Discard"]) svg {
+[data-thread-item] .group\/sidebar-status-slot > span:nth-child(n+2) > button:is([aria-label^="Settle"], [aria-label^="Snooze"], [aria-label^="Woke"], [aria-label^="Discard"]) svg {
   display: none;
 }
 /*bg*/[data-testid="sidebar-draft-row"] .ml-auto > button::before,[data-thread-item] [aria-label$="in thread"]::before,/*/bg*/
-[data-thread-item] .group\/sidebar-status-slot > span:nth-child(n+2) > button:is([aria-label^="Settle"], [aria-label^="Snooze"], [aria-label^="Discard"])::before {
+[data-thread-item] .group\/sidebar-status-slot > span:nth-child(n+2) > button:is([aria-label^="Settle"], [aria-label^="Snooze"], [aria-label^="Woke"], [aria-label^="Discard"])::before {
   content: "";
   width: 12px;
   height: 10px;
@@ -548,7 +543,7 @@ ul:has(> [data-thread-item].z-20) {
   --sk-k: #10301a;
   --sk-y: 49px;
 }
-[data-thread-item] .group\/sidebar-status-slot > span:nth-child(n+2) > button[aria-label^="Snooze"] {
+[data-thread-item] .group\/sidebar-status-slot > span:nth-child(n+2) > button:is([aria-label^="Snooze"], [aria-label^="Woke"]) {
   --sk-c: #f2c25c;
   --sk-k: #3a2a0a;
   --sk-y: 146px;

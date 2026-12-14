@@ -34,6 +34,7 @@
 [data-testid$=row-card]:has(.group\/sidebar-status-slot .text-indigo-600) { --sk-t: var(--sk-input); }
 [data-testid$=row-card]:has(.group\/sidebar-status-slot .text-guest-foreground) { --sk-t: var(--sk-request); }
 [data-testid$=row-card]:has(.group\/sidebar-status-slot .text-info-foreground) { --sk-t: var(--sk-working); }
+[data-testid$=row-card]:has(.group\/sidebar-status-slot [d="M12 9.5V13l2.25 2"]) { --sk-t: var(--sk-approval); }
 [data-testid$=row-card]:has(.group\/sidebar-status-slot .text-success-foreground) { --sk-t: var(--sk-done); }
 [data-testid$=row-card]:has(.group\/sidebar-status-slot .text-error-foreground) { --sk-t: var(--sk-failed); }
 
@@ -164,14 +165,14 @@
    off-screen) until some later layout. So attention rows do not slide: they take their new place at once. A drag
    (dnd-kit sets an inline transform) still moves the row: it then drops this rule (the list paints the rope, core.css)
    and its bubble hides (anchor fallback below). */
-[data-thread-item]:has(.group\/sidebar-status-slot :is(.lucide-shield-question-mark, .text-indigo-600, .text-guest-foreground, .lucide-alarm-clock)):not([style*="transform:"]),
-[data-thread-item]:has(> [data-testid$=row-outline] .ml-auto :is(.lucide-shield-question-mark, .text-indigo-600, .text-guest-foreground)):not([style*="transform:"]) {
+[data-thread-item]:has(.group\/sidebar-status-slot :is([d="M12 8v4M12 16h.01"], .text-indigo-600, .text-guest-foreground, [d="M12 9.5V13l2.25 2"])):not([style*="transform:"]),
+[data-thread-item]:has(> [data-testid$=row-outline] .ml-auto :is([d="M12 8v4M12 16h.01"], .text-indigo-600, .text-guest-foreground)):not([style*="transform:"]) {
   transform: none !important;
   content-visibility: visible;
 }
 /* One status per row, so a row of one kind never holds another kind's stamp class. */
-[data-thread-item]:has(.group\/sidebar-status-slot :is(.lucide-shield-question-mark, .text-indigo-600, .text-guest-foreground, .lucide-alarm-clock)) .group\/sidebar-status-slot > span:first-child > :is(.text-warning-foreground, .text-indigo-600, .text-guest-foreground),
-[data-thread-item]:has(> [data-testid$=row-outline] .ml-auto :is(.lucide-shield-question-mark, .text-indigo-600, .text-guest-foreground)) .ml-auto > span:first-child > :is(.text-warning-foreground, .text-indigo-600, .text-guest-foreground) {
+[data-thread-item]:has(.group\/sidebar-status-slot :is([d="M12 8v4M12 16h.01"], .text-indigo-600, .text-guest-foreground, [d="M12 9.5V13l2.25 2"])) .group\/sidebar-status-slot > span:first-child > :is(.text-warning-foreground, .text-info-foreground, .text-indigo-600, .text-guest-foreground),
+[data-thread-item]:has(> [data-testid$=row-outline] .ml-auto :is([d="M12 8v4M12 16h.01"], .text-indigo-600, .text-guest-foreground)) .ml-auto > span:first-child > :is(.text-warning-foreground, .text-indigo-600, .text-guest-foreground) {
   position: absolute !important;
   width: 1px;
   height: 1px;
@@ -183,8 +184,8 @@
    and only add later scrolling at paint time, so a clamped top lands off-screen (row moved while off-screen).
    While the app slides a row (transform on the li, 150 ms) the row is the bubble's containing block and anchor() fails:
    the -300px fallback parks the bubble outside the row, where the scroller clips it, instead of on the peg. */
-[data-thread-item]:has(.group\/sidebar-status-slot :is(.lucide-shield-question-mark, .text-indigo-600, .text-guest-foreground, .lucide-alarm-clock))::before,
-[data-thread-item]:has(> [data-testid$=row-outline] .ml-auto :is(.lucide-shield-question-mark, .text-indigo-600, .text-guest-foreground))::before {
+[data-thread-item]:has(.group\/sidebar-status-slot :is([d="M12 8v4M12 16h.01"], .text-indigo-600, .text-guest-foreground, [d="M12 9.5V13l2.25 2"]))::before,
+[data-thread-item]:has(> [data-testid$=row-outline] .ml-auto :is([d="M12 8v4M12 16h.01"], .text-indigo-600, .text-guest-foreground))::before {
   content: "";
   position: fixed;
   position-anchor: auto;
@@ -205,7 +206,7 @@
 }
 /* A group line is one 36 px line among others on the slip: a tail from the bubble's bottom would point at the seam
    with the next line. Its bubble's tail points left instead, its tip on the slip's edge at the line's middle. */
-[data-thread-item]:has(> [data-testid$=row-outline] .ml-auto :is(.lucide-shield-question-mark, .text-indigo-600, .text-guest-foreground))::before {
+[data-thread-item]:has(> [data-testid$=row-outline] .ml-auto :is([d="M12 8v4M12 16h.01"], .text-indigo-600, .text-guest-foreground))::before {
   left: calc(anchor(right, -300px) - 3px);
   top: calc(anchor(center) - 15px);
   width: 42px;
@@ -213,8 +214,8 @@
   padding: 5px 9px 5px 15px;
   background: linear-gradient(var(--sk-c) 0 0) content-box, var(--sk-m, var(--sk-atlas)) 0 var(--sk-y) / 18px auto no-repeat content-box, var(--sk-bubble-l) center / 42px 28px;
 }
-[data-thread-item]:has(.group\/sidebar-status-slot .lucide-shield-question-mark)::before,
-[data-thread-item]:has(> [data-testid$=row-outline] .ml-auto .lucide-shield-question-mark)::before {
+[data-thread-item]:has(.group\/sidebar-status-slot [d="M12 8v4M12 16h.01"])::before,
+[data-thread-item]:has(> [data-testid$=row-outline] .ml-auto [d="M12 8v4M12 16h.01"])::before {
   --sk-c: #7a4d00;
   --sk-m: var(--sk-i-approval);
   --sk-y: 50%;
@@ -224,7 +225,7 @@
   --sk-c: #84295f;
   --sk-y: -189px;
 }
-[data-thread-item]:has(.group\/sidebar-status-slot .lucide-alarm-clock)::before {
+[data-thread-item]:has(.group\/sidebar-status-slot [d="M12 9.5V13l2.25 2"])::before {
   --sk-c: #7a4d00;
   --sk-y: -210px;
 }
@@ -535,10 +536,10 @@ li:has(> [data-sidebar-row^="group:settled:"])::after {
 }
 /* The status stays beside the hover keys (the app hides it under them; keys with keyboard focus take room too), and
    a status icon the tickets have a sprite for prints that sprite in its ink: saucepan Working, dish Done, and so on.
-   Other icons (connection, the snooze clock, Woke) stay the app's. Inks cover the status, wake time and Woke key only.
-   ponytail: a circle-alert in a colour other than error/warning would print the waiting sprite; and the wake-time /
-   Woke test (`> span:first-child > :is(.tabular-nums, button)`) assumes no other status is a button or tabular.
-   Re-check both after app updates. */
+   Other icons (connection, Woke) stay the app's. Since 0.1.17-nightly.6235 the status icons are filled SVGs with no
+   class (a mask cuts the glyph): the colour class names the status, and only approval and Woke are told apart by their
+   glyph path (`d`, see core.css). ponytail: a new filled icon in a known colour prints that colour's sprite; re-check
+   the glyph paths after app updates (fx/sweep.js shows the rules that stop matching). */
 [data-testid$=row-outline] .ml-auto > span:first-child {
   position: static;
   opacity: 1;
@@ -546,10 +547,10 @@ li:has(> [data-sidebar-row^="group:settled:"])::after {
 [data-testid$=row-outline] .ml-auto > :not(:first-child):is(:focus-visible, :has(:focus-visible)) {
   position: static;
 }
-[data-testid$=row-outline] .ml-auto > span:first-child > span.font-medium:has(> :is(.lucide-circle-dashed, [class*=lucide-circle-check], [class*=lucide-shield-question], [class*=lucide-message-circle-question], [class*=lucide-user-round], .lucide-circle-alert, [class*=lucide-circle-dot-dashed])) > svg {
+[data-testid$=row-outline] .ml-auto > span:first-child > span.font-medium:is(:has(> :is(.lucide-circle-dashed, [class*=lucide-circle-dot-dashed])), :has(> svg > mask):not(.text-info-foreground)) > svg {
   display: none;
 }
-[data-testid$=row-outline] .ml-auto > span:first-child > span.font-medium:has(> :is(.lucide-circle-dashed, [class*=lucide-circle-check], [class*=lucide-shield-question], [class*=lucide-message-circle-question], [class*=lucide-user-round], .lucide-circle-alert, [class*=lucide-circle-dot-dashed]))::before {
+[data-testid$=row-outline] .ml-auto > span:first-child > span.font-medium:is(:has(> :is(.lucide-circle-dashed, [class*=lucide-circle-dot-dashed])), :has(> svg > mask):not(.text-info-foreground))::before {
   content: "";
   width: 12px;
   height: 12px;
@@ -557,13 +558,14 @@ li:has(> [data-sidebar-row^="group:settled:"])::after {
   mask: var(--sk-m, var(--sk-atlas)) 0 calc(6px - var(--sk-y, 5px)) / 12px auto no-repeat;
 }
 [data-testid$=row-outline] .ml-auto span:has(> .lucide-circle-dashed) { --sk-y: 34px; }
-[data-testid$=row-outline] .ml-auto span:has(> [class*=lucide-circle-check]) { --sk-y: 19px; }
-[data-testid$=row-outline] .ml-auto span:has(> [class*=lucide-shield-question]) { --sk-m: var(--sk-i-approval); --sk-y: 4.5px; }
-[data-testid$=row-outline] .ml-auto span:has(> [class*=lucide-message-circle-question]) { --sk-y: 117px; }
-[data-testid$=row-outline] .ml-auto span:has(> [class*=lucide-user-round]) { --sk-y: 132px; }
-[data-testid$=row-outline] .ml-auto span.text-error-foreground:has(> .lucide-circle-alert) { --sk-y: 74.5px; }
-[data-testid$=row-outline] .ml-auto span.text-warning-foreground:has(> .lucide-circle-alert) { --sk-y: 86px; }
+[data-testid$=row-outline] .ml-auto span.text-success-foreground { --sk-y: 19px; }
+[data-testid$=row-outline] .ml-auto span.text-warning-foreground { --sk-y: 86px; }
+[data-testid$=row-outline] .ml-auto span.text-warning-foreground:has(> svg [d="M12 8v4M12 16h.01"]) { --sk-m: var(--sk-i-approval); --sk-y: 4.5px; }
+[data-testid$=row-outline] .ml-auto span.text-indigo-600 { --sk-y: 117px; }
+[data-testid$=row-outline] .ml-auto span.text-guest-foreground { --sk-y: 132px; }
+[data-testid$=row-outline] .ml-auto span.text-error-foreground { --sk-y: 74.5px; }
 [data-testid$=row-outline] .ml-auto > span:first-child > .text-info-foreground { color: var(--sk-working); }
+[data-testid$=row-outline] .ml-auto > span:first-child > .text-info-foreground:has(> svg [d="M12 9.5V13l2.25 2"]) { color: var(--sk-approval); }
 [data-testid$=row-outline] .ml-auto > span:first-child > .text-success-foreground { color: var(--sk-done); }
 [data-testid$=row-outline] .ml-auto > span:first-child > .text-warning-foreground { color: var(--sk-approval); }
 [data-testid$=row-outline] .ml-auto > span:first-child > .text-indigo-600 { color: var(--sk-input); }
@@ -929,13 +931,15 @@ svg.lucide[class*="loader"] {
 /* ---------- Controls: the house menu card ---------- */
 /* Menus, pickers and lists are printed menu cards: cream card stock in a copper frame with a dark
    outline and a hard pixel shadow. The card re-inks the app's tokens, so every child follows.
+   The Ctrl+Tab recent-threads list (desktop only, 0.1.17-nightly.6235) is the palette's surface without the dialog.
    A popover that hosts a workspace panel (Thread details in a narrow window) stays the navy board:
    the menu ink on the navy card was unreadable. */
 [data-slot="popover-popup"]:not([data-workspace-area]),
 [data-slot="menu-popup"],
 [data-slot="combobox-popup"],
 [data-slot="select-popup"],
-[data-slot="command-dialog-popup"] {
+[data-slot="command-dialog-popup"],
+[data-slot="command-overlay-popup"] {
   --popover: #ece2d4;
   --muted: #d8ccc0;
   --accent: #f8f1e6;
@@ -962,6 +966,7 @@ svg.lucide[class*="loader"] {
   --destructive-foreground: #a3203a;
   --diff-deletion-foreground: #a3203a;
   --info-foreground: #1f4f8a;
+  --guest-foreground: #84295f;
   background: #ece2d4;
   color: #2a1d16;
   backdrop-filter: none;
@@ -980,9 +985,13 @@ svg.lucide[class*="loader"] {
 :is([data-slot$="popup"], [data-slot$="popup"] *, [data-slot="button"], [data-slot="toggle"], [data-slot="input"], [data-slot="select-trigger"]) {
   border-radius: 0;
 }
-:is([data-slot="popover-popup"], [data-slot="menu-popup"], [data-slot="combobox-popup"], [data-slot="select-popup"], [data-slot="command-dialog-popup"]) :is(svg[class*="dark:fill-white"], [class*="dark:text-white"]) {
+:is([data-slot="popover-popup"], [data-slot="menu-popup"], [data-slot="combobox-popup"], [data-slot="select-popup"], [data-slot="command-dialog-popup"], [data-slot="command-overlay-popup"]) :is(svg[class*="dark:fill-white"], [class*="dark:text-white"]) {
   fill: #2a1d16 !important;
   color: #2a1d16 !important;
+}
+/* Its thread status labels: Input and Needs you print in the tickets' indigo ink (the app's dark:indigo-300 fades). */
+[data-slot="command-overlay-popup"] .text-indigo-600 {
+  color: #34468c;
 }
 /* The row under the cursor is the menu's chosen dish: lit card with a gold frame. */
 [data-slot$="popup"] :is([data-slot$="-item"], [role="option"], [role^="menuitem"], [role="radio"]):is([data-highlighted], :hover) {
@@ -1673,7 +1682,7 @@ html:has([data-testid="sidebar-working-header"]) {
   --sk-glow: {{noren_lit}};
   --sk-shut: 0;
 }
-html:has(.group\/sidebar-status-slot :is(.lucide-shield-question-mark, .text-indigo-600, .text-guest-foreground, .lucide-alarm-clock)) {
+html:has(.group\/sidebar-status-slot :is([d="M12 8v4M12 16h.01"], .text-indigo-600, .text-guest-foreground, [d="M12 9.5V13l2.25 2"])) {
   --sk-bell: {{bell}};
 }
 /* The lantern hangs on a short cord from a brass arm out of the right wall, over Dave (his centre is 60 px from the

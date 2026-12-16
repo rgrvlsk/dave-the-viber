@@ -1309,3 +1309,9 @@ Local edition only (`/*bg*/`: block "Local edition: unsent drafts" in `extras.cs
   A temporary control with the menu matched and its wrapper static passed idle, hover, audio and focus checks.
   The probe runs the installed JS under matching Electron with an isolated home and in-memory key storage.
   It does not test real audio capture or permission prompts. Inspect the screenshots for placement.
+
+## Aquarium restored (2026-12-16)
+- Match the footer menu by sidebar-menu and leave the drag wrapper static so the footer positions the
+  bubbles and kelp. Same selector for reduced motion. T3 5359 also exposes sidebar-menu.
+- Hidden 6316 candidate passed idle, hover, audio and focus. Five distinct idle frames, one with reduced
+  motion forced. Full 60,329, lite 15,094, local 94,665. Only the obsolete gallery cap rejects full.

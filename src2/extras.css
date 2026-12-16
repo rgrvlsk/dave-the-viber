@@ -1458,7 +1458,7 @@ svg.lucide[class*="loader"] {
   position: relative;
   z-index: 1;
 }
-[data-slot="sidebar-footer"] > ul {
+[data-slot="sidebar-footer"] [data-slot="sidebar-menu"] {
   gap: 6px;
 }
 [data-slot="sidebar-footer"] :is(button, a, [data-slot="button"]),
@@ -1513,8 +1513,8 @@ svg.lucide[class*="loader"] {
   overflow-x: clip;
   &::before,
   &::after,
-  > ul::before,
-  > ul::after {
+  & [data-slot="sidebar-menu"]::before,
+  & [data-slot="sidebar-menu"]::after {
     content: "";
     position: absolute;
     pointer-events: none;
@@ -1543,17 +1543,19 @@ svg.lucide[class*="loader"] {
     background: var(--sk-fish) 0 0 / 24px 14px no-repeat, {{fish_l}} 600px 18px / 24px 14px no-repeat;
     animation: sk-swim calc(424s / 4) infinite;
   }
-  > ul {
+  /* The drag wrapper and menu must leave the footer as the tank's containing block. */
+  > div:has(> [data-slot="sidebar-menu"]),
+  & [data-slot="sidebar-menu"] {
     position: static;
   }
-  > ul::before {
+  & [data-slot="sidebar-menu"]::before {
     --sk-bb: {{bubbles}} 0 0 / 10px 48px repeat-y;
     inset: -49px 1px calc(100% - 8px);
     background: var(--sk-bb), var(--sk-bb), var(--sk-bb);
     background-position-x: 32px, calc(100% - 22px), 66%;
     animation: sk-rise 12s steps(48) infinite;
   }
-  > ul::after {
+  & [data-slot="sidebar-menu"]::after {
     top: -34px;
     left: 0;
     right: 0;
@@ -1654,8 +1656,8 @@ svg.lucide[class*="loader"] {
 
 @media (prefers-reduced-motion: reduce) {
   [data-slot="sidebar-footer"]::after,
-  [data-slot="sidebar-footer"] > ul::before,
-  [data-slot="sidebar-footer"] > ul::after,
+  [data-slot="sidebar-footer"] [data-slot="sidebar-menu"]::before,
+  [data-slot="sidebar-footer"] [data-slot="sidebar-menu"]::after,
   .chat-composer-lane::before {
     animation: none !important;
   }

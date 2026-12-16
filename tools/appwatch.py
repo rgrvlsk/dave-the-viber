@@ -7,7 +7,7 @@ Usage:
   python3 -I tools/appwatch.py "$PWD" --launched VERSION record that a fix thread runs for VERSION ("pending" until --mark)
 
 Prints one JSON object. verdict: "same" (no update), "pending" (a fix thread already runs for it), "clean" (update, nothing the theme hooks touches), "review"
-(signals below; an Opus pass should look), "error". Signals, all from the app source (pingdotgg/t3code, tag
+(signals below; Astra Low reviews the update), "error". Signals, all from the app source (pingdotgg/t3code, tag
 v<version>, blobless clone cached in ~/.cache/dave-the-viber/t3code):
   missing   theme hooks (data-* values, aria-labels, data-testids, class tokens in src2/*.css) present at OLD, gone at NEW
   controls  web UI lines adding or removing an aria-label, data-slot or data-testid (new buttons, renamed parts)

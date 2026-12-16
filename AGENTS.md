@@ -44,7 +44,7 @@ Owner: Roger (CTO, Tres65). Answer in Catalan, short sentences, result first.
 | `fx/bubwatch.js` | Desktop-console watchdog: logs each attention bubble that stops answering a hit test, with the row's state. |
 | `fx/sweep.js` | After an app update: which theme rules still match, state by state (`__swRun(label)`, `__swReport()`): unmatched rules under a matched parent are where a DOM change broke the theme. |
 | `fx/cmp.js` | Computed-style A/B/A of two builds on the current page state: `f(urlA, urlB)` → diff, drift. |
-| `tools/appwatch.py`, `tools/update-fix-brief.md` | Update watch: installed app vs last checked version → `same`/`pending`/`clean`/`review` with source signals (hooks gone, new controls, tokens); `--mark NEW` after a check. The scheduled Haiku task "Dave the Viber: app update watch" runs it hourly and launches an Opus High thread with the brief on `review`. |
+| `tools/appwatch.py`, `tools/update-fix-brief.md` | Update watch: installed app vs last checked version → `same`/`pending`/`clean`/`review` with source signals (hooks gone, new controls, tokens); `--mark NEW` after a check. The scheduled Astra Low task "Dave the Viber: app update watch" runs it hourly and launches an Astra Low review with the brief on `review` or a failed desktop check on `clean`. |
 | `fx/accentscan.js` | Hover and highlight paint: every visible `bg-accent` element, its resolved `--contrast-accent` and the contrast of its own ink on it (`low` < 4.5:1). Hover-only classes (`bg-accent!` on a pointed row) appear only while hovered. |
 | `tools/atlascheck.py`, `tools/localcheck.py` | Local edition: every sprite use as full and as local on one page, to screenshot and diff; json/webp stamp check. |
 | `tools/pixcheck.py` | Pixel-sampled contrast from a screenshot + boxes JSON. |
@@ -91,7 +91,12 @@ Owner: Roger (CTO, Tres65). Answer in Catalan, short sentences, result first.
 8. All status states: Mac mini dev demo (see `HANDOFF.md` → "Mac mini dev demo"): `ssh rogerflix`, worktree
    `/tmp/t3code-theme-demo`, dev home `/tmp/t3code-dev`, `http://localhost:7508`. Drive its built-in browser with
    a Luna relay (`delegate_task` with the Mac mini `environmentId` and its `t3code` project).
-9. Desktop app checks: Luna relay per the `checking-interfaces` skill (bundle id `com.t3tools.t3code`).
+9. Hidden Nightly integration test on macOS: `python3 -I tools/desktop/check.py VERSION` (installed theme)
+   or append `--theme out2/local` (candidate). The CLI extracts the installed app, checks the matching Electron
+   release archive against SHA256, and runs an isolated desktop profile with a mock keychain. It samples the tank
+   at rest and on hover, checks the audio switch and monitors focus. Review the PNGs in the printed temp directory.
+   Requires Swift, Python 3, Node-compatible Electron and access to GitHub releases. No live settings are written.
+10. Interactive desktop app checks: Luna relay per the `checking-interfaces` skill (bundle id `com.t3tools.t3code`).
 
 ## Owner design contracts
 - Row: line 1 title alone; line 2 project + status; line 3 branch + model; no wrapping.

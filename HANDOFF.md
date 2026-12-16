@@ -1300,3 +1300,12 @@ Local edition only (`/*bg*/`: block "Local edition: unsent drafts" in `extras.cs
 ## App 0.1.17-nightly.6316: nothing to fix (2026-12-16)
 - Update watch 6235 → 6316 (274 commits), 0 missing hooks, no tokens. Checked live (built-in browser 1280x800, local edition injected): check.js 0 invalid (203 rules); accentscan 0 low (draft, palette, Settings Providers/Tools); sweep (draft, thread, expanded Automation message, palette, Settings General/Appearance/Chat/Voice/Providers/Tools/Projects/Labs/Archive, Settled): unmatched rules are states not shown, and every hook they use has the same count in the 6235 and 6316 source. Flagged controls: toast markup and Usage `aria-describedby` → `aria-label` are accessibility-only; message attachment Preview/Download keys moved, not new; folded message bodies get an `overflow-hidden rounded-b-2xl` wrapper (no visible change on the slip); question text gets a wrapper `div` and the options a `role="group"` (theme rules there are descendant selectors); the composer editor sits in a `display: contents` wrapper and the dictation-level overlay is gone (no theme rule used it); new Providers switch "Automatically update provider CLIs" gets the theme's switch. Not seen: Appearance "minimap system audio" switch (desktop only), Tools "Revoke approval" keys (no approvals here), provider "Model ID" field. Light vs dark (motion frozen, thread): 5 pixels > 6 levels (max 7) on the bill's gradient edge. Question UI not re-run live: its only change is the wrapper above.
 - The built-in browser lost its session after the update (`/pair`, `authenticated: false`). Fix: `t3 pair --ttl 10m --label 'theme check browser'`, then paste the token on the pair page (the `#token=` link alone did not pair).
+
+## Hidden Desktop update check (2026-12-16)
+- Hourly watcher and review launches use Codex Astra Low. On a new version, even a clean source diff needs
+  the hidden Desktop check before marking. See AGENTS.md, Testing step 9. Keep the web sweep for populated states.
+- Nightly 6316: the installed theme failed the tank check. T3 change 1d0167c631 wrapped SidebarUtilityMenu
+  in a drag region. The koi still moves, but the menu no longer matches the footer's direct-child selectors.
+  A temporary control with the menu matched and its wrapper static passed idle, hover, audio and focus checks.
+  The probe runs the installed JS under matching Electron with an isolated home and in-memory key storage.
+  It does not test real audio capture or permission prompts. Inspect the screenshots for placement.

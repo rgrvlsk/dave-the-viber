@@ -1315,3 +1315,6 @@ Local edition only (`/*bg*/`: block "Local edition: unsent drafts" in `extras.cs
   bubbles and kelp. Same selector for reduced motion. T3 5359 also exposes sidebar-menu.
 - Hidden 6316 candidate passed idle, hover, audio and focus. Five distinct idle frames, one with reduced
   motion forced. Full 60,329, lite 15,094, local 94,665. Only the obsolete gallery cap rejects full.
+
+## Desktop probe on 0.1.18-nightly.6465 (2026-12-20)
+- T3 removed the audio-reactive minimap (#57787). The Appearance probe now targets Shared panel width. Installed theme passed the switch hit test, atlas, five idle and five hover frames and focus (1,095 samples, zero activations). No setting was changed.

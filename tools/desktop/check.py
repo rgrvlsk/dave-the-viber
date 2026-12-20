@@ -120,7 +120,7 @@ def verify(folder):
     control = result.get("control", {})
     require(control.get("role") == "switch" and control["hit"] and control["atlas"]
             and control["theme"] == "dave-the-viber" and (folder / "appearance.png").stat().st_size > 0,
-            "Inspect Appearance and the audio switch")
+            "Inspect Appearance and the shared panel width switch")
     for mode in ("idle", "hover"):
         frames = [f for f in result["tank"] if f["mode"] == mode]
         require(len(frames) == 5, "Incomplete tank capture")
@@ -128,7 +128,7 @@ def verify(folder):
         for part in ("fish", "bubbles", "kelp"):
             moved = len({tuple(f[part][3:]) for f in frames}) > 1
             require(moved != frames[0]["reduced"], f"Unexpected motion: {mode} {part}")
-    print(result["version"], "audio switch, tank and focus OK. Inspect the PNGs in", folder)
+    print(result["version"], "shared panel width switch, tank and focus OK. Inspect the PNGs in", folder)
 
 
 parser = argparse.ArgumentParser()

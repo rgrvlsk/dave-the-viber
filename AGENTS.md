@@ -94,7 +94,7 @@ Owner: Roger (CTO, Tres65). Answer in Catalan, short sentences, result first.
 9. Hidden Nightly integration test on macOS: `python3 -I tools/desktop/check.py VERSION` (installed theme)
    or append `--theme out2/local` (candidate). The CLI extracts the installed app, checks the matching Electron
    release archive against SHA256, and runs an isolated desktop profile with a mock keychain. It samples the tank
-   at rest and on hover, checks the audio switch and monitors focus. Review the PNGs in the printed temp directory.
+   at rest and on hover, checks the shared panel width switch and monitors focus. Review the PNGs in the printed temp directory.
    Requires Swift, Python 3, Node-compatible Electron and access to GitHub releases. No live settings are written.
 10. Interactive desktop app checks: Luna relay per the `checking-interfaces` skill (bundle id `com.t3tools.t3code`).
 

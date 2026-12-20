@@ -139,7 +139,7 @@ app.on("browser-window-created", (_, w) => {
           await js('location.hash="/settings/appearance";true');
           continue;
         }
-        const selector = '[aria-label="Sync minimap to system audio"]';
+        const selector = '[aria-label="Use the same right panel width in every thread"]';
         if (
           !(await js(
             "!!document.querySelector(" + JSON.stringify(selector) + ")",

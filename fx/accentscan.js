@@ -1,6 +1,5 @@
-// After an app update: hover and highlight paint vs ink. Every element with a bg-accent utility (any variant):
-// the colour its --contrast-accent resolves to and the contrast of the element's own text on it. Below 4.5:1
-// is the dark-brown-on-paper bug (app 0.1.15 computes --contrast-accent once at :root).
+// After an app update, check bg-accent against the ink it will display. Menu items change
+// both colours on highlight. The Mac/web context menu writes --accent inline on hover.
 (() => {
   const probe = document.createElement('i'); probe.style.display = 'none';
   // Any CSS colour to sRGB via color-mix (computed as color(srgb r g b)); alpha is ignored.
@@ -11,9 +10,14 @@
   const out = [];
   for (const el of document.querySelectorAll('[class*="bg-accent"]')) {
     if (!el.getClientRects().length) continue;
-    el.appendChild(probe); probe.style.color = ''; probe.style.background = 'var(--contrast-accent)';
-    const a = getComputedStyle(probe).backgroundColor; probe.remove();
-    const ink = getComputedStyle(el).color, r = ratio(a, ink);
+    const menu = el.matches('[role^="menuitem"]');
+    if (menu && el.matches(':disabled, [data-disabled], [aria-disabled="true"]')) continue;
+    probe.style.color = menu ? 'var(--contrast-accent-foreground)' : 'inherit';
+    probe.style.background = el.closest('[data-context-menu]') ? 'var(--accent)' : 'var(--contrast-accent)';
+    el.appendChild(probe);
+    const { backgroundColor: a, color: ink } = getComputedStyle(probe);
+    probe.remove();
+    const r = ratio(a, ink);
     out.push({ r: +r.toFixed(2), a, ink, what: (el.getAttribute('aria-label') || el.textContent || el.dataset.slot || '').trim().slice(0, 40) });
   }
   return { n: out.length, low: out.filter(o => o.r < 4.5) };

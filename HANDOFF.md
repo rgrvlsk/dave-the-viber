@@ -1318,3 +1318,20 @@ Local edition only (`/*bg*/`: block "Local edition: unsent drafts" in `extras.cs
 
 ## Desktop probe on 0.1.18-nightly.6465 (2026-12-20)
 - T3 removed the audio-reactive minimap (#57787). The Appearance probe now targets Shared panel width. Installed theme passed the switch hit test, atlas, five idle and five hover frames and focus (1,095 samples, zero activations). No setting was changed.
+
+## Menu states on 0.1.18-nightly.6574 (2026-12-21)
+- The Mac/web context menu creates a separate `[data-context-menu]` at each level. Base UI portals
+  `menu-sub-content` outside `menu-popup`. Each needs the card colours and frame. On an app update, check
+  both paths with a child open, then move the keyboard cursor while keeping the pointer still. The parent
+  stays lit, only the current child gets a frame, and the checked choice keeps its own mark.
+- T3 uses the dark accentSurface on night backgrounds. Raise its ink towards white as contrast increases.
+  Paper controls share a light accent and dark ink in core.css. Lite keeps the sidebar design. In Full and
+  Local the palette follows `data-active` even when Base UI highlights another row. Use fx/accentscan.js
+  with both menus open to check the highlight ink, including rows the pointer has yet to reach.
+- In an isolated Desktop profile with the shipped components and sample actions at contrast 165, the two
+  highlighted submenu labels went from 1.05:1 and 1.68:1 to 14.92:1 in both editions. Lite reached
+  11.25:1 and 7.08:1. The ten light/dark popup comparisons and both Full/Local menu comparisons matched.
+  Checked three levels at 720 × 580 with reduced motion. The app can open the third over the first at the
+  right edge. The active child stays inside the window.
+- Local candidate only. Full 63,181 characters, Lite 15,199, Local 97,516. The existing atlas is unchanged.
+  The gallery validator still applies its obsolete 50,000-character limit to Full.

@@ -21,7 +21,8 @@
   --contrast-card-foreground: color-mix(in oklab, var(--card-foreground), #fff var(--sk-up));
   --contrast-popover-foreground: color-mix(in oklab, var(--popover-foreground), #fff var(--sk-up));
   --contrast-secondary-foreground: color-mix(in oklab, var(--secondary-foreground), #fff var(--sk-up));
-  --contrast-accent-foreground: color-mix(in oklab, var(--accent-foreground), #000 var(--sk-up));
+  /* The highlight uses accentSurface, a dark brown. Higher contrast needs lighter ink. */
+  --contrast-accent-foreground: color-mix(in oklab, var(--accent-foreground), #fff var(--sk-up));
   --contrast-message-foreground: color-mix(in oklab, var(--message-foreground), #000 var(--sk-up));
   --contrast-sidebar-foreground: color-mix(in oklab, var(--sidebar-foreground), #fff var(--sk-up));
   --contrast-sidebar-muted-foreground: color-mix(in oklab, var(--sidebar-muted-foreground), #fff var(--sk-up));
@@ -98,6 +99,10 @@ li:has(> [data-sidebar-row^="group:"]),
   --sk-done: #2b6236;
   --sk-failed: #9c2f27;
   --contrast-foreground: color-mix(in oklab, var(--sk-ink), #000 var(--sk-up));
+  /* Hover and selection on paper need both the light fill and the paper's ink. */
+  --accent: #efe2c4;
+  --contrast-accent: var(--accent);
+  --contrast-accent-foreground: var(--contrast-foreground);
   --contrast-secondary-label: color-mix(in oklab, var(--contrast-foreground) 70%, var(--sk-paper));
   --contrast-muted-foreground: var(--contrast-secondary-label);
   --contrast-placeholder: color-mix(in oklab, var(--contrast-foreground) 62%, var(--sk-paper));

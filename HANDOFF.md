@@ -1335,3 +1335,5 @@ Local edition only (`/*bg*/`: block "Local edition: unsent drafts" in `extras.cs
   right edge. The active child stays inside the window.
 - Local candidate only. Full 63,181 characters, Lite 15,199, Local 97,516. The existing atlas is unchanged.
   The gallery validator still applies its obsolete 50,000-character limit to Full.
+
+- 2026-12-22 · Nightly 6316 → 6600. No regression found in tested states. Installed desktop passed the shared panel width, aquarium and focus checks (11 captures reviewed). Live draft, thread, palette, Projects, Models, attachments, settings, PRs and Settled sampled. CSS 215/215 rules, 0 invalid blocks. PR panel icon 4.19:1. Roger accepted partial coverage (426/584 sweep selectors matched, 3 unparsable). Only Settled was available. Conditional controls including pasted secrets, environment filtering and T3 Connect join requests remain visually unverified. Recheck when available. No theme changes or deployment.
